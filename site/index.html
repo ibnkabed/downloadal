@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Downloadal — IbnKabed's free apps for iPhone and Android</title>
+<link rel="icon" href="img/downloadal.png">
+<meta name="description" content="Free apps by IbnKabed for iPhone and Android. Download the APK on Android; on iPhone, Downloadal for Windows installs the IPA with your free Apple Account and renews it every 5 days.">
+<style>
+:root { --bg: #0b1220; --card: #121b2e; --line: #22304d; --text: #eef3fb; --muted: #9fb0cc; --accent: #1E7BF5; --ok: #34c759; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 "Segoe UI", system-ui, -apple-system, sans-serif; }
+a { color: var(--accent); }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+header.nav { display: flex; align-items: center; gap: 12px; padding: 18px 0; }
+header.nav img { width: 36px; height: 36px; border-radius: 9px; }
+header.nav .name { font-weight: 700; font-size: 19px; flex: 1; }
+.btn { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 12px; background: var(--accent); color: #fff; font: inherit; font-weight: 650;
+  padding: 13px 22px; text-decoration: none; cursor: pointer; }
+.btn:hover { filter: brightness(1.12); }
+.btn.ghost { background: transparent; border: 1px solid var(--line); color: var(--text); }
+.btn.small { padding: 8px 14px; font-size: 15px; border-radius: 10px; }
+.btn svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
+.hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; padding: 46px 0 30px; }
+.tag { display: inline-block; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 700;
+  border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; }
+h1 { font-size: clamp(34px, 5vw, 54px); line-height: 1.08; margin: 16px 0 14px; letter-spacing: -.02em; }
+h2 { font-size: 30px; margin: 0 0 8px; letter-spacing: -.01em; }
+.lead { color: var(--muted); font-size: 19px; margin: 0 0 24px; max-width: 34em; }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.note { color: var(--muted); font-size: 14px; margin-top: 12px; }
+.hero-icons { justify-self: center; display: grid; grid-template-columns: repeat(3, 92px); gap: 18px; }
+.hero-icons img { width: 92px; height: 92px; border-radius: 22px; box-shadow: 0 20px 50px rgba(0,0,0,.5); }
+.hero-icons img:nth-child(2) { transform: translateY(-18px); } .hero-icons img:nth-child(5) { transform: translateY(-18px); }
+section { padding: 46px 0; border-top: 1px solid var(--line); }
+.sub { color: var(--muted); margin: 0 0 26px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+.card h3 { margin: 0 0 6px; font-size: 18px; }
+.card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+.steps { counter-reset: s; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.steps .card::before { counter-increment: s; content: counter(s); display: inline-flex; width: 30px; height: 30px; border-radius: 50%;
+  align-items: center; justify-content: center; background: var(--accent); font-weight: 700; margin-bottom: 10px; }
+.os { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+.badge { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 62px; padding: 10px 16px; border-radius: 14px;
+  text-decoration: none; color: #fff; font-weight: 650; transition: filter .2s, transform .2s; }
+.badge:hover { filter: brightness(1.1); transform: translateY(-1px); }
+.badge .ic { flex: none; width: 38px; height: 38px; display: grid; place-items: center; }
+.badge .ic svg { width: 30px; height: 30px; fill: currentColor; }
+.badge .ic img, .badge .agi { width: 38px; height: 38px; border-radius: 10px; box-shadow: 0 0 0 2px rgba(255,255,255,.9); }
+.badge .tx { display: flex; flex-direction: column; line-height: 1.15; text-align: left; }
+.badge .tx small { font-size: 12.5px; font-weight: 500; opacity: .85; letter-spacing: .02em; }
+.badge .tx span { font-size: 19px; letter-spacing: -.01em; }
+.badge.android { background: #34A853; }
+.badge.agc { background: #ED3E45; }
+.badge.dla { background: #1E7BF5; }
+.badge.ipa { background: #F4F6FA; color: #0b1220; }
+.badge.inline { width: auto; display: inline-flex; }
+.badge-col { display: grid; gap: 10px; }
+/* app picker */
+.picker { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.pick { all: unset; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 16px 8px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px; transition: border-color .2s, transform .2s; text-align: center; }
+.pick img { width: 64px; height: 64px; border-radius: 15px; }
+.pick span { font-weight: 650; font-size: 15px; }
+.pick:hover { transform: translateY(-2px); }
+.pick[aria-expanded="true"] { border-color: var(--accent); }
+.panel { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .35s ease, opacity .25s ease, margin .35s; }
+.panel.open { grid-template-rows: 1fr; opacity: 1; margin-top: 16px; }
+.panel > div { overflow: hidden; min-height: 0; }
+.app { display: none; }
+.app.on { display: block; }
+.head { display: flex; gap: 18px; align-items: center; margin-bottom: 18px; }
+.head img { width: 76px; height: 76px; border-radius: 18px; }
+.head h3 { font-size: 24px; margin: 0; }
+.head p { margin: 2px 0 0; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.cols .card { display: flex; flex-direction: column; gap: 12px; background: var(--bg); }
+.cols .card .btn { align-self: flex-start; }
+.dl-step { display: flex; gap: 10px; align-items: flex-start; color: var(--muted); font-size: 15px; }
+.dl-step b { flex: none; display: inline-flex; width: 24px; height: 24px; border-radius: 50%; align-items: center; justify-content: center;
+  background: var(--line); color: var(--text); font-size: 13px; margin-top: 2px; }
+.req { columns: 2; column-gap: 40px; color: var(--muted); padding-left: 20px; }
+.req li { margin-bottom: 8px; break-inside: avoid; }
+details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; margin-bottom: 10px; }
+summary { cursor: pointer; font-weight: 650; }
+details p { color: var(--muted); margin: 10px 0 2px; }
+footer { border-top: 1px solid var(--line); padding: 28px 0 46px; color: var(--muted); font-size: 14px; }
+footer p { margin: 6px 0; }
+@media (max-width: 860px) {
+  .hero, .cols { grid-template-columns: 1fr; } .steps { grid-template-columns: 1fr 1fr; } .picker { grid-template-columns: repeat(3, 1fr); } .req { columns: 1; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="nav">
+    <img src="img/downloadal.png" alt="">
+    <div class="name">Downloadal</div>
+    <a class="btn small ghost" href="#apps">Apps</a>
+    <a class="btn small" href="https://github.com/ibnkabed/downloadal/releases/latest/download/Downloadal.exe" style="background:#1E7BF5">Get Downloadal</a>
+  </header>
+
+  <div class="hero">
+    <div>
+      <span class="tag">Free · Open source · iPhone &amp; Android</span>
+      <h1>IbnKabed's apps, on your phone.</h1>
+      <p class="lead">Five free apps for iPhone and Android. On Android, download the app and install it. On iPhone, Downloadal for Windows signs the app with your free Apple Account, installs it, and renews it every 5 days by itself.</p>
+      <div class="cta">
+        <a class="btn ghost" href="#apps">Choose an app</a>
+        <a class="badge dla inline" href="https://github.com/ibnkabed/downloadal/releases/latest/download/Downloadal.exe"><span class="ic"><img src="img/downloadal.png" alt=""></span><span class="tx"><small>The free iPhone installer, for Windows</small><span>Downloadal</span></span></a>
+      </div>
+      <p class="note">No account with us, no tracking, no cost. Each app is free software with its source on GitHub.</p>
+    </div>
+    <div class="hero-icons">
+      <img src="img/cinema.png" alt=""><img src="img/sihha.png" alt=""><img src="img/wifi.png" alt="">
+      <img src="img/gradal.png" alt=""><img src="img/revisal.png" alt=""><img src="img/downloadal.png" alt="">
+    </div>
+  </div>
+
+  <section id="apps">
+    <h2>The apps</h2>
+    <p class="sub">Pick an app to see it and its downloads.</p>
+    <div class="picker" id="picker"></div>
+    <div class="panel" id="panel"><div><div class="card" id="apps-body"></div></div></div>
+  </section>
+
+  <section>
+    <h2>How Downloadal works on iPhone</h2>
+    <p class="sub">About two minutes the first time. Downloadal holds no apps itself: you choose which ones to add.</p>
+    <div class="steps">
+      <div class="card"><h3>Install Downloadal</h3><p>Download it for Windows, then add the free Apple Devices app from the Microsoft Store.</p></div>
+      <div class="card"><h3>Download an app</h3><p>On an app's card here, press “Download for iPhone”. Downloadal sees the file in your Downloads folder by itself.</p></div>
+      <div class="card"><h3>Connect the iPhone</h3><p>Plug it in by cable, unlock it and tap Trust. Sign in once with your Apple Account (a free one is enough).</p></div>
+      <div class="card"><h3>Install</h3><p>Press Install. Downloadal renews the app every 5 days while your PC is on, so it never expires.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Requirements</h2>
+    <ul class="req">
+      <li>Android: any Android phone, HUAWEI or not; open the download on the phone itself</li>
+      <li>iPhone: a Windows 10 or 11 PC (64-bit) with the Apple Devices app (free, Microsoft Store)</li>
+      <li>iPhone: an Apple Account; a free one is enough</li>
+      <li>iPhone: a cable for the first install</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Questions</h2>
+    <details><summary>Why does iPhone need Downloadal and Android doesn't?</summary><p>Android installs an app file directly. An iPhone accepts an app from outside the App Store only when it is signed with an Apple Account, and a free account's signature lasts 7 days. Downloadal signs the app with your account and renews it before it ends.</p></details>
+    <details><summary>Android says the app is from an unknown source</summary><p>The first time, Android asks you to allow your browser to install apps. Allow it once, then install. Apps on HUAWEI AppGallery can also be installed from the store.</p></details>
+    <details><summary>Windows says “Windows protected your PC” when I run Downloadal</summary><p>Downloadal is new, so Windows SmartScreen does not know it yet. Click “More info”, then “Run anyway”.</p></details>
+    <details><summary>Is my Apple Account password sent anywhere?</summary><p>Only to Apple, to sign the app. Downloadal keeps it on your PC, encrypted by Windows, if you ask it to remember you.</p></details>
+  </section>
+
+  <footer>
+    <p>iPhone is a trademark of Apple Inc. Android is a trademark of Google LLC. HUAWEI AppGallery is a trademark of Huawei. Downloadal is not affiliated with or endorsed by Apple, Google or Huawei.</p>
+    <p>Free software under the GNU GPL v3. <a href="https://github.com/ibnkabed/downloadal" style="color:inherit">Source code on GitHub</a>.</p>
+    <p>Copyright (c) 2026 IbnKabed</p>
+  </footer>
+</div>
+<script>
+var A = [
+  { k: "cinema", n: "Cinema Taste", d: "Your film and series journal: rate what you watch, keep your lists, and see what fits your taste.", ipa: "CinemaTaste-unsigned.ipa", apk: "CinemaTaste.apk", repo: "cinema-taste-app" },
+  { k: "sihha", n: "Sihha", d: "Your lab results, medications and watch data in one private place, ready for your next doctor visit.", ipa: "Sihha-unsigned.ipa", apk: "Sihha.apk", repo: "sihha-app", ag: "C120017933" },
+  { k: "wifi", n: "WiFi Talk", d: "Your phone becomes your Windows computer's keyboard, trackpad, microphone and speaker, over your Wi-Fi.", ipa: "WiFiTalk-unsigned.ipa", apk: "WiFiTalk.apk", repo: "wifi-talk-app", pc: "WiFiTalk.exe" },
+  { k: "gradal", n: "Gradal", d: "For teachers: writes exam questions from your textbook with AI, and marks students' answer sheets with the phone's camera. In Arabic.", ipa: "Gradal-unsigned.ipa", apk: "Gradal.apk", repo: "gradal-app", ag: "C120071553" },
+  { k: "revisal", n: "Revisal", d: "For students: practice questions from your textbook with AI, plus offline question banks for the Qudurat and Tahsili tests. In Arabic.", ipa: "Revisal-unsigned.ipa", apk: "Revisal.apk", repo: "revisal-app", ag: "C120071567" }
+];
+var ANDROID = '<svg viewBox="0 5.4 24 13.6"><path d="M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.0274 3.498-.0366-.0155-.0742-.0286-.1113-.043-1.8249-.6957-3.484-.8-4.42-.787-1.8551.0185-3.3544.4643-4.2597.8203-.084-.1494-1.7526-3.021-2.0215-3.4864a1.1451 1.1451 0 0 0-.1406-.1914c-.3312-.364-.9054-.4859-1.379-.203-.475.282-.7136.9361-.3886 1.5019 1.9466 3.3696-.0966-.2158 1.9473 3.3593.0172.031-.4946.2642-1.3926 1.0177C2.8987 12.176.452 14.772 0 18.9902h24c-.119-1.1108-.3686-2.099-.7461-3.0683-.7438-1.9118-1.8435-3.2928-2.7402-4.1836a12.1048 12.1048 0 0 0-2.1309-1.6875c.6594-1.122 1.312-2.2559 1.9649-3.3848.2077-.3615.1886-.7956-.0079-1.1191a1.1001 1.1001 0 0 0-.8515-.5332c-.5225-.0536-.9392.3128-1.0488.5449zm-.0391 8.461c.3944.5926.324 1.3306-.1563 1.6503-.4799.3197-1.188.0985-1.582-.4941-.3944-.5927-.324-1.3307.1563-1.6504.4727-.315 1.1812-.1086 1.582.4941zM7.207 13.5273c.4803.3197.5506 1.0577.1563 1.6504-.394.5926-1.1038.8138-1.584.4941-.48-.3197-.5503-1.0577-.1563-1.6504.4008-.6021 1.1087-.8106 1.584-.4941z"/></svg>', APPLE = '<svg viewBox="2.9 0 18.4 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>', AGI = '<svg class="agi" viewBox="0 0 36 36" aria-hidden="true"><defs><linearGradient id="agg" x1="18" y1="0" x2="18" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#FB6361"/><stop offset="1" stop-color="#ED3E45"/></linearGradient></defs><path fill="url(#agg)" d="M 10.101,0 C 2.7051128,0 0,2.704641 0,10.099029 V 25.900971 C 0,33.295359 2.7051128,36 10.101,36 H 25.894186 C 33.289863,36 36,33.295359 36,25.900971 V 10.099029 C 36,2.704641 33.294887,0 25.899,0 Z"/><path fill="#fff" d="m 15.703052,20.879251 h 1.445267 l -0.725093,-1.68629 z m -0.355892,0.8498 -0.428806,0.981162 h -0.976243 l 2.076035,-4.709924 h 0.843724 l 2.067644,4.709924 H 17.92723 l -0.423308,-0.981162 z m 15.709293,0.97769 H 32 V 18 h -0.943547 z m -3.755381,-2.021928 h 1.73924 v -0.858191 h -1.73924 v -0.96467 h 2.524806 v -0.85848 h -3.468064 v 4.706451 h 3.558917 v -0.85848 H 27.301072 Z M 23.552056,21.24093 22.482355,18 h -0.780647 l -1.069701,3.24093 -1.041055,-3.238326 h -1.017908 l 1.642888,4.710213 h 0.791353 l 1.071437,-3.093944 1.071437,3.093944 h 0.798297 l 1.638548,-4.710213 H 24.595426 Z M 12.501762,20.697833 c 0,0.76618 -0.380486,1.1756 -1.071437,1.1756 -0.694712,0 -1.077223,-0.421283 -1.077223,-1.208296 V 18.003183 H 9.3968234 v 2.69465 c 0,1.32548 0.7366666,2.085584 2.0204816,2.085584 1.296545,0 2.039867,-0.774571 2.039867,-2.124935 v -2.658193 h -0.95541 z M 7.1153548,18.000289 h 0.9556995 v 4.712817 H 7.1153548 V 20.799103 H 4.9562782 v 1.914003 H 4 v -4.712817 h 0.9562782 v 1.900983 h 2.1590766 z"/><path fill="#fff" d="M 18,12 C 14.691262,12 12,9.3084491 12,6 h 0.847512 c 0,2.8408565 2.311632,5.152199 5.152488,5.152199 2.840856,0 5.152488,-2.3113425 5.152488,-5.152199 H 24 c 0,3.3084491 -2.691551,6 -6,6"/></svg>';
+var DL = '<svg viewBox="0 0 24 24"><path d="M11 3h2v9.2l3.3-3.3 1.4 1.4L12 16l-5.7-5.7 1.4-1.4 3.3 3.3zM4 18h16v2H4z"/></svg>';
+var picker = document.getElementById("picker"), panel = document.getElementById("panel"), body = document.getElementById("apps-body"), cur = null;
+function rel(a, f) { return "https://github.com/ibnkabed/" + a.repo + "/releases/latest/download/" + f; }
+A.forEach(function (a) {
+  var b = document.createElement("button");
+  b.className = "pick"; b.setAttribute("aria-expanded", "false");
+  b.innerHTML = '<img src="img/' + a.k + '.png" alt=""><span>' + a.n + '</span>';
+  b.onclick = function () {
+    cur = cur === a.k ? null : a.k;
+    picker.querySelectorAll(".pick").forEach(function (o, i) { o.setAttribute("aria-expanded", String(A[i].k === cur)); });
+    if (!cur) { panel.classList.remove("open"); return; }
+    body.innerHTML =
+      '<div class="head"><img src="img/' + a.k + '.png" alt=""><div><h3>' + a.n + '</h3><p>' + a.d + '</p></div></div>' +
+      '<div class="cols">' +
+        '<div class="card"><span class="os">Android</span><div class="badge-col">' +
+          '<a class="badge android" href="' + rel(a, a.apk) + '"><span class="ic">' + ANDROID + '</span><span class="tx"><small>Download for Android</small><span>APK file</span></span></a>' +
+          (a.ag ? '<a class="badge agc" href="https://appgallery.huawei.com/app/' + a.ag + '" target="_blank" rel="noopener"><span class="ic">' + AGI + '</span><span class="tx"><small>Get it on</small><span>AppGallery</span></span></a>' : '') +
+          '</div><p class="note" style="margin:0">Open this page on the phone and press download; allow the install the first time.</p></div>' +
+        '<div class="card"><span class="os">iPhone</span><div class="badge-col">' +
+          '<a class="badge dla" href="https://github.com/ibnkabed/downloadal/releases/latest/download/Downloadal.exe"><span class=\"ic\"><img src=\"img/downloadal.png\" alt=\"\"></span><span class="tx"><small>Step 1 · install once on Windows</small><span>Downloadal</span></span></a>' +
+          '<a class="badge ipa" href="' + rel(a, a.ipa) + '"><span class="ic">' + APPLE + '</span><span class="tx"><small>Step 2 · ' + a.n + ' for iPhone</small><span>IPA file</span></span></a>' +
+          '</div><p class="note" style="margin:0">Downloadal finds the IPA in your Downloads folder and offers to install it.</p></div>' +
+      '</div>' +
+      (a.pc ? '<p class="note">WiFi Talk also needs its small Windows companion on the PC: <a href="' + rel(a, a.pc) + '">Download WiFiTalk.exe</a>.</p>' : '') +
+      '<p class="note">Source code: <a href="https://github.com/ibnkabed/' + a.repo + '" target="_blank" rel="noopener">github.com/ibnkabed/' + a.repo + '</a></p>';
+    panel.classList.add("open");
+  };
+  picker.appendChild(b);
+});
+</script>
+</body>
+</html>
