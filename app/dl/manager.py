@@ -33,6 +33,18 @@ SETTINGS = DATA / "settings.json"
 INSTALLED = DATA / "installed.json"
 SETTING_KEYS = ("apple_id", "remember", "autostart", "auto_renew", "renew_every_days")
 APPLE_LIMIT = 3          # apps a free Apple Account may keep on one iPhone at a time
+WARN_LEFT_S = 12 * 3600  # an app that is about to stop (or stopped) without being renewed turns the tray red
+
+
+def classify(error) -> str | None:
+    """A failed renewal's error as what the user sees: a new sign-in, or None for a passing failure (the iPhone out
+    of reach) that is simply tried again, or the error itself."""
+    text = str(error or "")
+    if text in ("needs-sign-in", "no password") or text.startswith("no saved sign-in"):
+        return "needs-sign-in"
+    if "not connected" in text:
+        return None
+    return text or "failed"
 
 
 def _read(path, default):
@@ -67,7 +79,10 @@ class Manager:
 
     # ---------- state for the page ----------
     def attention(self) -> bool:
-        return any(r.get("attention") for r in self.installed)
+        """An app needs the user: a renewal stopped, or it ends within 12 hours (or ended) though it is renewed."""
+        soon = time.time() + WARN_LEFT_S
+        return any(r.get("attention") or (r.get("saved") and self.settings.get("auto_renew", True)
+                                          and r.get("expires_at", soon + 1) <= soon) for r in self.installed)
 
     def state(self) -> dict:
         with self._lock:
@@ -206,7 +221,7 @@ class Manager:
             if renewal:
                 threading.Timer(10, self.renew_now).start()     # the next app that is due, if any
         elif renewal:
-            self._mark(app["key"], job.udid, snap.get("error") or "failed")
+            self._mark(app["key"], job.udid, classify(snap.get("error")))
         self._notify()
 
     def answer(self, payload: dict) -> None:

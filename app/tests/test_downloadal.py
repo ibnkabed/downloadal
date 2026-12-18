@@ -206,3 +206,34 @@ def test_settings_never_hold_a_password():
     m.save_settings(apple_id="a@b.c", remember=True, password="secret")
     saved = json.loads(manager.SETTINGS.read_text(encoding="utf-8"))
     assert "password" not in saved and saved["apple_id"] == "a@b.c"
+
+
+def test_a_non_latin_iphone_name_is_read_back():
+    name = "هاتفي الجديد"   # ف/ل bytes include 0x81, which cp1252 leaves undefined
+    garbled = "".join(chr(b) if b in (0x81, 0x8D, 0x8F, 0x90, 0x9D) else bytes([b]).decode("cp1252")
+                      for b in name.encode("utf-8"))
+    assert core.fix_text(garbled) == name
+    assert core.fix_text("My iPhone") == "My iPhone"
+    assert core.fix_text("café") == "café"
+    assert core.fix_text(None) is None
+
+
+def test_a_renewal_error_is_classified():
+    assert manager.classify("no saved sign-in: sign in again") == "needs-sign-in"
+    assert manager.classify("no password") == "needs-sign-in"
+    assert manager.classify("needs-sign-in") == "needs-sign-in"
+    assert manager.classify("the iPhone is not connected") is None
+    assert manager.classify("install failed") == "install failed"
+
+
+def test_an_app_about_to_stop_turns_the_tray_red():
+    m = manager.Manager()
+    now = time.time()
+    m.settings["auto_renew"] = True
+    m.installed = [{"app": "sihha", "udid": "A", "apple_id": "x@y.z", "saved": True,
+                    "installed_at": now - 6.8 * manager.DAY, "expires_at": now + 3600}]
+    assert m.attention()
+    m.installed[0]["expires_at"] = now + 2 * manager.DAY
+    assert not m.attention()
+    m.installed[0].update(expires_at=now + 3600, saved=False)
+    assert not m.attention()

@@ -153,6 +153,9 @@ function render() {
     const r = mine.find(x => x.app === a.key);
     let status = "", cls = "";
     if (r && r.attention) { status = errText(r.attention); cls = "bad"; }
+    else if (r && r.left_s > 0 && r.left_s < 12 * 3600 && r.saved && S.settings.auto_renew !== false) {
+      status = T("Stops within 12 hours and could not be renewed: connect your iPhone (same Wi-Fi or cable) and unlock it.",
+                 "يتوقف خلال 12 ساعة ولم يُجدَّد: صِل الآيفون (بشبكة Wi-Fi نفسها أو بالكابل) وافتح قفله."); cls = "bad"; }
     else if (r) { status = r.left_s > 0 ? T("Installed — works for ", "مثبّت — يعمل لمدة ") + days(r.left_s) + (r.saved && S.settings.auto_renew !== false ? T(`, renews every ${S.settings.renew_every_days} days`, `، ويتجدد كل ${dayWord(S.settings.renew_every_days)}`) : "")
                     : T("Expired — install again", "انتهى — ثبّته من جديد"); cls = r.left_s > 0 ? "ok" : "warn"; }
     else if (!S.installed.some(x => x.app === a.key)) { status = T("Ready to install", "جاهز للتثبيت"); }
