@@ -6,3 +6,5 @@ dist/
 # local tool files stay out of Git
 .guardian-*
 .wrangler/
+mac/dist/
+mac/build/

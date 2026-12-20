@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{LANG}}" dir="{{DIR}}">
+<html lang="{{LANG}}" dir="{{DIR}}" data-os="{{OS}}">
 <head>
 <meta charset="utf-8">
 <meta name="dl" content="{{SECRET}}">
@@ -75,6 +75,7 @@ select,input[type=email],input[type=password],input[type=text] { width:100%; hei
 <script>
 const SECRET = document.querySelector('meta[name="dl"]').content;
 const AR = document.documentElement.lang === "ar";
+const MAC = document.documentElement.dataset.os === "mac";
 const T = (en, ar) => AR ? ar : en;
 const $ = id => document.getElementById(id);
 let armed = "", addError = "";
@@ -97,7 +98,8 @@ function texts() {
   $("l-remember").textContent = T("Remember the password to renew apps by itself", "احفظ كلمة المرور ليجدد التطبيقات وحده");
   $("l-autorenew").textContent = T("Renew the apps by itself every", "جدّد التطبيقات تلقائيًا كل");
   $("every").innerHTML = [1, 2, 3, 4, 5, 6].map(d => `<option value="${d}">${AR ? dayWord(d) : d === 1 ? "1 day" : `${d} days`}</option>`).join("");
-  $("l-autostart").textContent = T("Start with Windows (renewals need it)", "يعمل مع بدء Windows (يلزم للتجديد)");
+  $("l-autostart").textContent = MAC ? T("Open at login (renewals need it)", "يعمل عند الدخول إلى Mac (يلزم للتجديد)")
+                                    : T("Start with Windows (renewals need it)", "يعمل مع بدء Windows (يلزم للتجديد)");
   $("signout").textContent = T("Forget the saved password", "انسَ كلمة المرور المحفوظة");
   $("addfile").textContent = T("Add an IPA file…", "أضف ملف IPA…");
   $("opendl").textContent = T("Open Downloads", "افتح التنزيلات");

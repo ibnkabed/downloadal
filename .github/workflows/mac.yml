@@ -1,0 +1,74 @@
+name: Mac
+
+# Downloadal for Mac: builds the signing engine and the app on a macOS runner, runs the shared core's tests,
+# checks the built app with --selftest, opens it and asks its own server, and keeps the DMG as an artifact.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["mac/**", "app/**", "core/**", ".github/workflows/mac.yml"]
+
+jobs:
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build the signing engine
+        working-directory: core
+        run: cargo build --release
+
+      - name: Install the Python packages
+        run: |
+          grep -v -e '^pystray' app/requirements.txt > "$RUNNER_TEMP/requirements.txt"
+          python -m pip install -r "$RUNNER_TEMP/requirements.txt" pytest httpx
+
+      - name: Run the shared core's tests
+        working-directory: app
+        run: python -m pytest -q tests
+
+      - name: Build the app and the DMG
+        run: python mac/build.py
+
+      - name: Check the built app without an iPhone
+        run: |
+          mac/dist/Downloadal.app/Contents/MacOS/Downloadal --selftest
+          codesign --verify --deep --verbose=2 mac/dist/Downloadal.app
+          hdiutil verify mac/dist/Downloadal-Mac.dmg
+
+      - name: Open the app and ask its own server, as a user would
+        run: |
+          mac/dist/Downloadal.app/Contents/MacOS/Downloadal &
+          APP=$!
+          S="$HOME/Library/Application Support/Downloadal/session.json"
+          for i in $(seq 1 60); do [ -f "$S" ] && break; sleep 1; done
+          sleep 10
+          PORT=$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['port'])" "$S")
+          SECRET=$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['secret'])" "$S")
+          curl -sf -H "x-dl: $SECRET" "http://127.0.0.1:$PORT/api/state" | tee state.json
+          grep -q '"version"' state.json
+          curl -sf "http://127.0.0.1:$PORT/" | grep -q 'data-os="mac"'
+          test "$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$PORT/api/state")" = 403
+          test -f "$HOME/Library/LaunchAgents/io.github.ibnkabed.downloadal.plist"
+          mkdir -p screens && screencapture -x screens/mac-window.png
+          kill $APP; wait $APP || true
+
+      - name: Keep the window screenshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mac-screens
+          path: screens
+          if-no-files-found: ignore
+
+      - name: Keep the DMG
+        uses: actions/upload-artifact@v4
+        with:
+          name: Downloadal-Mac
+          path: mac/dist/Downloadal-Mac.dmg
+          if-no-files-found: error
