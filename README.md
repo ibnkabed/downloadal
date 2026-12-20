@@ -14,7 +14,7 @@
 
 Downloadal comes with no apps. Pick an app on **[downloadal.pages.dev](https://downloadal.pages.dev)** and download its iPhone file (`.ipa`): Downloadal finds it in your Downloads folder by itself. Connect the iPhone, type your Apple Account (a free one is enough) and press **Install**. With a free account an app works for 7 days, so Downloadal renews it by itself every 5 days while it runs and the iPhone is on the same Wi-Fi or on the cable. Your password goes to Apple only.
 
-**Needs:** Windows 10 or 11 with Apple Devices (or iTunes) installed, or a Mac with macOS 12 or later; and Developer Mode on the iPhone (Settings › Privacy & Security). Apple allows 3 such apps on one iPhone.
+**Needs:** Windows 10 or 11 with Apple Devices (or iTunes) installed, or a Mac with Apple silicon (M1 or newer) and macOS 12 or later; and Developer Mode on the iPhone (Settings › Privacy & Security). Apple allows 3 such apps on one iPhone.
 
 ## Downloadal for Mac
 
