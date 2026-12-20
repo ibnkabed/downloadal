@@ -139,7 +139,8 @@ function render() {
   if (!devs.some(d => d.udid === selected) && devs.length) selected = devs[0].udid;
   $("device").innerHTML = devs.length ? devs.map(d => `<option value="${esc(d.udid)}" ${d.udid === selected ? "selected" : ""}>${esc(d.name || "iPhone")} — iOS ${esc(d.ios || "?")} (${d.connection === "wifi" ? "Wi-Fi" : T("cable", "كابل")})</option>`).join("")
     : `<option value="">${T("No iPhone found", "لا يوجد جوال")}</option>`;
-  $("devhint").textContent = devs.length ? "" : T("Connect the iPhone with a cable, unlock it and tap Trust. Apple Devices (or iTunes) must be installed.",
+  $("devhint").textContent = devs.length ? "" : MAC ? T("Connect the iPhone with a cable, unlock it and tap Trust.",
+    "صِل الجوال بالكابل، وافتح قفله، واضغط «وثوق».") : T("Connect the iPhone with a cable, unlock it and tap Trust. Apple Devices (or iTunes) must be installed.",
     "صِل الجوال بالكابل، وافتح قفله، واضغط «وثوق». ويلزم تثبيت Apple Devices (أو iTunes).");
   const mine = S.installed.filter(r => r.udid === selected);
   $("limit").hidden = mine.length < S.limit;

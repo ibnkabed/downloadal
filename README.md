@@ -2,21 +2,29 @@
 
 <h1 align="center">Downloadal</h1>
 
-<p align="center"><b>Install iPhone apps from your Windows PC, free, with your own Apple Account.</b></p>
+<p align="center"><b>Install iPhone apps from your Windows PC or your Mac, free, with your own Apple Account.</b></p>
 
 <p align="center">
   <a href="https://github.com/ibnkabed/downloadal/releases/latest/download/Downloadal.exe"><img src="https://img.shields.io/badge/Download-Downloadal.exe-1E7BF5?style=for-the-badge&logo=windows&logoColor=white" alt="Download Downloadal.exe"></a>
+  &nbsp;
+  <a href="https://github.com/ibnkabed/downloadal/releases/latest/download/Downloadal-Mac.dmg"><img src="https://img.shields.io/badge/Download-Downloadal%20for%20Mac-1E7BF5?style=for-the-badge&logo=apple&logoColor=white" alt="Download Downloadal for Mac"></a>
   &nbsp;
   <a href="https://downloadal.pages.dev"><img src="https://img.shields.io/badge/The%20apps-downloadal.pages.dev-0b1220?style=for-the-badge" alt="The apps"></a>
 </p>
 
 Downloadal comes with no apps. Pick an app on **[downloadal.pages.dev](https://downloadal.pages.dev)** and download its iPhone file (`.ipa`): Downloadal finds it in your Downloads folder by itself. Connect the iPhone, type your Apple Account (a free one is enough) and press **Install**. With a free account an app works for 7 days, so Downloadal renews it by itself every 5 days while it runs and the iPhone is on the same Wi-Fi or on the cable. Your password goes to Apple only.
 
-**Needs:** Windows 10 or 11, Apple Devices (or iTunes) installed, and Developer Mode on the iPhone (Settings › Privacy & Security). Apple allows 3 such apps on one iPhone.
+**Needs:** Windows 10 or 11 with Apple Devices (or iTunes) installed, or a Mac with macOS 12 or later; and Developer Mode on the iPhone (Settings › Privacy & Security). Apple allows 3 such apps on one iPhone.
+
+## Downloadal for Mac
+
+Download `Downloadal-Mac.dmg` (from the badge above, [Releases](https://github.com/ibnkabed/downloadal/releases/latest) or [downloadal.pages.dev](https://downloadal.pages.dev/#get)), open it and drag Downloadal to Applications. It is the same program as on Windows, in a normal Mac window: closing the window only minimizes it, so renewals keep running; Quit (⌘Q) stops it. «Open at login» starts it minimized when you log in. The password, if you ask it to remember you, goes to the macOS Keychain.
+
+**Open Anyway, once:** Downloadal for Mac is free and not notarized by Apple (it is signed ad hoc), so the first time macOS says it can't be opened. Open **System Settings › Privacy & Security**, scroll down to the message about Downloadal, click **Open Anyway** and confirm. macOS remembers it after that.
 
 ## Source
 
-This repository is the full source of `Downloadal.exe`: `app/` the program (Python: tray icon, window and a local server on 127.0.0.1), `core/` the signing engine `dlcore` (Rust, built on isideload), `site/` the apps page. Build: `cargo build --release` in `core/`, then `python tools/build_downloadal.py` with the packages in `app/requirements.txt`. Tests: `python -m pytest app/tests`.
+This repository is the full source of `Downloadal.exe` and Downloadal for Mac: `app/` the program (Python: tray icon, window and a local server on 127.0.0.1), `core/` the signing engine `dlcore` (Rust, built on isideload), `mac/` the Mac window and build, `site/` the apps page. Build on Windows: `cargo build --release` in `core/`, then `python tools/build_downloadal.py` with the packages in `app/requirements.txt`. The Mac version is built, tested and packed into its DMG on a macOS runner by `.github/workflows/mac.yml` (`cargo build --release`, then `python mac/build.py`). Tests: `python -m pytest app/tests`.
 
 ## License
 
