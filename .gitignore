@@ -9,3 +9,4 @@ dist/
 mac/dist/
 mac/build/
 site/_dl/
+/cloud-artifacts/
