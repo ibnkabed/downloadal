@@ -209,6 +209,7 @@ A.forEach(function (a) {
           '</div><p class="note" style="margin:0">Downloadal finds the IPA in your Downloads folder and offers to install it. Downloadal is also <a href="' + (MAC ? "https://github.com/ibnkabed/downloadal/releases/latest/download/Downloadal.exe" : "/download/Downloadal-Mac.dmg") + '">for ' + (MAC ? "Windows" : "Mac") + '</a>.</p></div>' +
       '</div>' +
       (a.pc ? '<p class="note">WiFi Talk also needs its small Windows companion on the PC: <a href="' + rel(a, a.pc) + '">Download WiFiTalk.exe</a>.</p>' : '') +
+      (a.k === "gradal" ? '<p class="note">Working on a computer? <a href="https://gradal.pages.dev" target="_blank" rel="noopener">Gradal Desktop for Windows and Mac</a> makes the tests there, with the light Gradal Scan on the phone.</p>' : '') +
       '<p class="note">Source code: <a href="https://github.com/ibnkabed/' + a.repo + '" target="_blank" rel="noopener">github.com/ibnkabed/' + a.repo + '</a></p>';
     panel.classList.add("open");
   };
