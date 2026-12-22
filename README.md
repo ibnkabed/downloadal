@@ -4,6 +4,8 @@
 
 <p align="center"><b>Install iPhone apps from your Windows PC or your Mac, free, with your own Apple Account.</b></p>
 
+<p align="center"><img src=".github/readme/window.png" width="380" alt="The Downloadal window: the iPhone, the Apple Account and the installed apps with their renewal"></p>
+
 <p align="center">
   <a href="https://github.com/ibnkabed/downloadal/releases/latest/download/Downloadal.exe"><img src="https://img.shields.io/badge/Download-Downloadal.exe-1E7BF5?style=for-the-badge&logo=windows&logoColor=white" alt="Download Downloadal.exe"></a>
   &nbsp;
@@ -12,7 +14,10 @@
   <a href="https://downloadal.pages.dev"><img src="https://img.shields.io/badge/The%20apps-downloadal.pages.dev-0b1220?style=for-the-badge" alt="The apps"></a>
 </p>
 
-Downloadal comes with no apps. Pick an app on **[downloadal.pages.dev](https://downloadal.pages.dev)** and download its iPhone file (`.ipa`): Downloadal finds it in your Downloads folder by itself. Connect the iPhone, type your Apple Account (a free one is enough) and press **Install**. With a free account an app works for 7 days, so Downloadal renews it by itself every 5 days while it runs and the iPhone is on the same Wi-Fi or on the cable. Your password goes to Apple only.
+- **Picks up the app by itself:** choose an app on **[downloadal.pages.dev](https://downloadal.pages.dev)** and download its iPhone file (`.ipa`); Downloadal finds it in your Downloads folder. It comes with no apps of its own.
+- **Installs in one press:** connect the iPhone, type your Apple Account (a free one is enough) and press **Install**.
+- **Renews by itself:** with a free account an app works for 7 days, so Downloadal renews it every 5 days while it runs and the iPhone is on the same Wi-Fi or on the cable.
+- **Private:** your password goes to Apple only.
 
 **Needs:** Windows 10 or 11 with Apple Devices (or iTunes) installed, or a Mac with Apple silicon (M1 or newer) and macOS 12 or later; and Developer Mode on the iPhone (Settings › Privacy & Security). Apple allows 3 such apps on one iPhone.
 
