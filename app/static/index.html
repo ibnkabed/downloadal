@@ -242,6 +242,13 @@ $("opendl").onclick = () => api("open-downloads", {});
 $("autostart").onchange = e => api("settings", { autostart: e.target.checked });
 $("autorenew").onchange = e => api("settings", { auto_renew: e.target.checked });
 $("every").onchange = e => api("settings", { renew_every_days: Number(e.target.value) });
+// Escape closes a finished message or a «Remove?» question first; with nothing to close it hides the window.
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape" || e.isComposing) return;
+  if (!$("sheet").hidden && $("close")) $("close").click();
+  else if (armed) { armed = ""; render(); }
+  else if (!MAC) fetch("/api/window/hide", { method: "POST", headers: { "x-dl": SECRET } }).catch(() => {});
+});
 texts();
 api("devices", {});
 setInterval(() => { if (!$("sheet").hidden || document.visibilityState === "visible") api("state"); }, 1000);
