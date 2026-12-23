@@ -18,6 +18,10 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Build the signing engine
+        working-directory: core
+        run: cargo build --release
+
       - name: Install the Python packages
         run: python -m pip install -r "app/requirements.txt" pytest httpx pillow
 
