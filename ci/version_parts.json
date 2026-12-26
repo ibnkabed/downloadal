@@ -1,0 +1,12 @@
+{
+  "Desktop": {
+    "version": [
+      ["app/dl/paths.py", "(?m)^VERSION = \"([^\"]+)\""],
+      ["tools/version_info_downloadal.txt", "filevers=\\(([^)]+)\\)"],
+      ["tools/version_info_downloadal.txt", "prodvers=\\(([^)]+)\\)"],
+      ["tools/version_info_downloadal.txt", "'FileVersion', '([^']+)'"],
+      ["tools/version_info_downloadal.txt", "'ProductVersion', '([^']+)'"]
+    ],
+    "paths": ["app", "core", "mac", "tools/build_downloadal.py", "tools/version_info_downloadal.txt"]
+  }
+}

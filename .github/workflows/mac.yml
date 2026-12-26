@@ -32,6 +32,9 @@ jobs:
       - name: Build the app and the DMG
         run: python mac/build.py
 
+      - name: Check the version inside the app
+        run: python ci/version_guard.py verify "mac/dist/Downloadal.app/Contents/Info.plist" Desktop
+
       - name: Check the built app without an iPhone
         run: |
           mac/dist/Downloadal.app/Contents/MacOS/Downloadal --selftest
