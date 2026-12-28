@@ -54,7 +54,12 @@ jobs:
           grep -q '"version"' state.json
           curl -sf "http://127.0.0.1:$PORT/" | grep -q 'data-os="mac"'
           test "$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$PORT/api/state")" = 403
-          test -f "$HOME/Library/LaunchAgents/io.github.ibnkabed.downloadal.plist"
+          test -f "$HOME/Library/LaunchAgents/io.github.ibnkabed.downloadal.renew.plist"      # the daily renewal, by default
+          test ! -f "$HOME/Library/LaunchAgents/io.github.ibnkabed.downloadal.plist"
+          launchctl print "gui/$(id -u)/io.github.ibnkabed.downloadal.renew" | head -20 || true
+          curl -sf -X POST -H "x-dl: $SECRET" -H "Content-Type: application/json" -d '{"autostart": true}' "http://127.0.0.1:$PORT/api/settings" > /dev/null
+          test -f "$HOME/Library/LaunchAgents/io.github.ibnkabed.downloadal.plist"      # «keep running» replaces it
+          test ! -f "$HOME/Library/LaunchAgents/io.github.ibnkabed.downloadal.renew.plist"
           mkdir -p screens && screencapture -x screens/mac-window.png
           kill $APP; wait $APP || true
 

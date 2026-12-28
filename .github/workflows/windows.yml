@@ -33,6 +33,21 @@ jobs:
         env:
           DOWNLOADAL_DATA: ${{ runner.temp }}/data
         run: python tools/flyout_check.py Downloadal "${{ runner.temp }}/window" -- python app/main.py
+      - name: The daily task and the notification work on a real Windows
+        shell: pwsh
+        working-directory: app
+        env:
+          DOWNLOADAL_DATA: ${{ runner.temp }}/data
+        run: |
+          python -c "from dl import background as b; assert b.set_task(True, r'C:\Windows\System32\where.exe')"
+          schtasks /Query /TN "Downloadal renewals" /V /FO LIST
+          if ($LASTEXITCODE) { exit 1 }
+          python -c "from dl import background as b; assert b.set_task(False) and b._schtasks('/Query', '/TN', b.TASK)"
+          if ($LASTEXITCODE) { exit 1 }
+          python -c "from dl import notify; notify._toast('Your iPhone apps were renewed', 'Renewed: Demo')"
+          if ($LASTEXITCODE) { exit 1 }
+          python -c "from dl import reconnect; assert 'explorer.exe' in reconnect.running(); print('Apple Devices here:', reconnect.installed())"
+          exit $LASTEXITCODE
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -15,15 +15,18 @@
 </p>
 
 - **Picks up the app by itself:** choose an app on **[downloadal.pages.dev](https://downloadal.pages.dev)** and download its iPhone file (`.ipa`); Downloadal finds it in your Downloads folder. It comes with no apps of its own.
-- **Installs in one press:** connect the iPhone, type your Apple Account (a free one is enough) and press **Install**.
-- **Renews by itself:** with a free account an app works for 7 days, so Downloadal renews it every 5 days while it runs and the iPhone is on the same Wi-Fi or on the cable.
+- **Installs in one press:** connect the iPhone, type your Apple Account (a free one is enough) and press **Install**. If you let it remember the password, it does not ask again until Apple does.
+- **Renews by itself:** with a free account an app works for 7 days, so Downloadal renews it every 5 days when the iPhone is on the same Wi-Fi or on the cable. It does not have to stay open: once a day it opens hidden, renews what is due and closes. Turn on «keep running» if you prefer it always there.
+- **Finds a lost iPhone:** when Apple's device service on Windows stops seeing the iPhone, Downloadal starts it again and keeps looking.
+- **Tells you:** a notification says what was renewed and when the next renewal is, and on Windows the icon beside the clock takes a colour: blue working, green renewed, orange waiting for the iPhone, red needs you.
+- **Updates:** download a newer IPA and the app's button becomes **Update now**. An older file never replaces a newer one by itself, and an app you added from a folder of your own takes its later versions from there.
 - **Private:** your password goes to Apple only.
 
 **Needs:** Windows 10 or 11 with Apple Devices (or iTunes) installed, or a Mac with Apple silicon (M1 or newer) and macOS 12 or later; and Developer Mode on the iPhone (Settings › Privacy & Security). Apple allows 3 such apps on one iPhone.
 
 ## Downloadal for Mac
 
-Download `Downloadal-Mac.dmg` (from the badge above, [Releases](https://github.com/ibnkabed/downloadal/releases/latest) or [downloadal.pages.dev](https://downloadal.pages.dev/#get)), open it and drag Downloadal to Applications. It is the same program as on Windows, in a normal Mac window: closing the window only minimizes it, so renewals keep running; Quit (⌘Q) stops it. «Open at login» starts it minimized when you log in. The password, if you ask it to remember you, goes to the macOS Keychain.
+Download `Downloadal-Mac.dmg` (from the badge above, [Releases](https://github.com/ibnkabed/downloadal/releases/latest) or [downloadal.pages.dev](https://downloadal.pages.dev/#get)), open it and drag Downloadal to Applications. It is the same program as on Windows, in a normal Mac window: a daily background run renews your apps, so you can close it. With «Open at login and keep running» it starts minimized when you log in, and closing the window only minimizes it; Quit (⌘Q) stops it. The password, if you ask it to remember you, goes to the macOS Keychain.
 
 **Open Anyway, once:** Downloadal for Mac is free and not notarized by Apple (it is signed ad hoc), so the first time macOS says it can't be opened. Open **System Settings › Privacy & Security**, scroll down to the message about Downloadal, click **Open Anyway** and confirm. macOS remembers it after that.
 
