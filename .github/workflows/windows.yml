@@ -37,9 +37,12 @@ jobs:
         if: always()
         shell: pwsh
         run: |
-          $logs = Get-ChildItem "${{ runner.temp }}/data", "$env:LOCALAPPDATA/Downloadal" -Recurse -Filter *.log* -ErrorAction SilentlyContinue
+          $logs = Get-ChildItem "${{ runner.temp }}/data/logs" -Filter *.log
           $logs | ForEach-Object { $_.FullName; Get-Content $_.FullName -Tail 60 }
-          if (-not ($logs | Select-String -Pattern "height \d+, asked")) { Write-Error "the window never followed its page"; exit 1 }
+          $last = $logs | Select-String -Pattern "height (\d+), asked (\d+) at scale 1.00" | Select-Object -Last 1
+          if (-not $last) { Write-Error "the window never followed its page"; exit 1 }
+          $got, $asked = $last.Matches[0].Groups[1, 2].Value
+          if ([math]::Abs([int]$got - [math]::Min([int]$asked, 680)) -gt 2) { Write-Error "height $got, asked $asked"; exit 1 }
       - name: The daily task and the notification work on a real Windows
         shell: pwsh
         working-directory: app

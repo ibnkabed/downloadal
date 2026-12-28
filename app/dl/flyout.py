@@ -133,11 +133,12 @@ class Flyout:
             from System import Action
 
             def setup():
-                self._scale = self.native.Width / WIDTH
                 # A tool window has no taskbar or Alt+Tab entry. The style is set on the live
                 # window: WinForms' ShowInTaskbar would recreate it and abort WebView2's start.
                 user32 = ctypes.windll.user32
                 hwnd = self.native.Handle.ToInt64()
+                # Not Width / WIDTH: a frameless window is a frame narrower than what was asked.
+                self._scale = (user32.GetDpiForWindow(wintypes.HWND(hwnd)) or 96) / 96
                 user32.GetWindowLongPtrW.restype = ctypes.c_ssize_t
                 user32.GetWindowLongPtrW.argtypes = [wintypes.HWND, ctypes.c_int]
                 user32.SetWindowLongPtrW.argtypes = [wintypes.HWND, ctypes.c_int, ctypes.c_ssize_t]
@@ -234,6 +235,7 @@ class Flyout:
         """The page asks for the height its content needs, in logical pixels."""
         def _fit():                # the scale is known only once the window is ready
             wanted = round(min(max(height, MIN_HEIGHT), MAX_HEIGHT) * self._scale)
+            wanted += self.native.Height - self.native.ClientSize.Height
             if abs(self.native.Height - wanted) < 2:
                 return
             before = self.native.Height
@@ -243,7 +245,7 @@ class Flyout:
                 from System.Drawing import Size
                 self.native.Size = Size(self.native.Width, wanted)
             if self.native.Height != before:
-                log.info("height %s, asked %s at scale %.2f", self.native.Height, height, self._scale)
+                log.info("height %s, asked %s at scale %.2f", self.native.ClientSize.Height, height, self._scale)
         self._invoke(_fit)
 
     def show(self) -> None:
