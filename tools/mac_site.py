@@ -1,6 +1,7 @@
-"""Puts Downloadal for Mac on the page: the DMG of the latest successful mac.yml run, cut into parts.
+"""Puts Downloadal for Mac on the page: the DMG given, or the one of the latest successful mac.yml run on GitHub, cut
+into parts.
 
-    python -I tools/mac_site.py      ->  site/_dl/dmg/ (dmg.000.part, ... and manifest.json)
+    python -I tools/mac_site.py [Downloadal-Mac.dmg]     ->  site/_dl/dmg/ (dmg.000.part, ... and manifest.json)
 
 Pages serves static files of at most 25 MiB each, so the DMG is cut into 20 MiB parts and site/_worker.js joins them
 again at /download/Downloadal-Mac.dmg. Run it after a new mac.yml run, then deploy the page.
@@ -11,6 +12,7 @@ import hashlib
 import json
 import shutil
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -45,4 +47,4 @@ def cut(data: bytes) -> dict:
 
 if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as work:
-        print(json.dumps(cut(latest_dmg(Path(work))), indent=2))
+        print(json.dumps(cut(Path(sys.argv[1]).read_bytes() if sys.argv[1:] else latest_dmg(Path(work))), indent=2))
