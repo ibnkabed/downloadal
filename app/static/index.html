@@ -87,7 +87,7 @@ const AR = document.documentElement.lang === "ar";
 const MAC = document.documentElement.dataset.os === "mac";
 const T = (en, ar) => AR ? ar : en;
 const $ = id => document.getElementById(id);
-let armed = "", addError = "", full = null, fitted = 0;
+let armed = "", addError = "", full = null, fitted = 0, fittedAt = 0;
 let S = null, selected = localStorage.getItem("udid") || "", typing = false;
 
 async function api(path, body) {
@@ -249,8 +249,9 @@ function fit() {
   let h = innerHeight - box.height + content;
   if (!$("sheet").hidden) h = Math.max(h, $("panel").scrollHeight / .88 + 2);
   h = Math.ceil(h);
-  if (Math.abs(h - fitted) < 2) return;
-  fitted = h;
+  // Compared with the window itself, so a request that was lost is sent again.
+  if (Math.abs(h - innerHeight) < 2 || Math.abs(h - fitted) < 2 && Date.now() - fittedAt < 5000) return;
+  fitted = h; fittedAt = Date.now();
   fetch("/api/window/height", { method: "POST", headers: { "Content-Type": "application/json", "x-dl": SECRET }, body: JSON.stringify({ height: h }) }).catch(() => {});
 }
 

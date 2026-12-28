@@ -33,6 +33,13 @@ jobs:
         env:
           DOWNLOADAL_DATA: ${{ runner.temp }}/data
         run: python tools/flyout_check.py Downloadal "${{ runner.temp }}/window" -- python app/main.py
+      - name: The window took the height of its page
+        if: always()
+        shell: pwsh
+        run: |
+          $logs = Get-ChildItem "${{ runner.temp }}/data", "$env:LOCALAPPDATA/Downloadal" -Recurse -Filter *.log* -ErrorAction SilentlyContinue
+          $logs | ForEach-Object { $_.FullName; Get-Content $_.FullName -Tail 60 }
+          if (-not ($logs | Select-String -Pattern "height \d+, asked")) { Write-Error "the window never followed its page"; exit 1 }
       - name: The daily task and the notification work on a real Windows
         shell: pwsh
         working-directory: app

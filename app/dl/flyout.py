@@ -232,16 +232,18 @@ class Flyout:
 
     def fit(self, height: int) -> None:
         """The page asks for the height its content needs, in logical pixels."""
-        wanted = round(min(max(height, MIN_HEIGHT), MAX_HEIGHT) * self._scale)
-
-        def _fit():
+        def _fit():                # the scale is known only once the window is ready
+            wanted = round(min(max(height, MIN_HEIGHT), MAX_HEIGHT) * self._scale)
             if abs(self.native.Height - wanted) < 2:
                 return
+            before = self.native.Height
             if self.visible:
                 self._place(wanted)
             else:
                 from System.Drawing import Size
                 self.native.Size = Size(self.native.Width, wanted)
+            if self.native.Height != before:
+                log.info("height %s, asked %s at scale %.2f", self.native.Height, height, self._scale)
         self._invoke(_fit)
 
     def show(self) -> None:

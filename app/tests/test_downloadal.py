@@ -553,3 +553,13 @@ def test_a_copy_with_nothing_left_closes_only_when_hidden_and_not_resident(monke
     assert not main.may_close(m, window, {"seen": float("-inf")}, now)
     window.visible, m.settings["autostart"] = False, True
     assert not main.may_close(m, window, {"seen": float("-inf")}, now)
+
+
+def test_the_page_can_ask_for_its_height(monkeypatch):
+    from fastapi.testclient import TestClient
+    asked = []
+    window = type("W", (), {"fit": lambda self, height: asked.append(height)})()
+    client = TestClient(server.build_app(_manager(monkeypatch), window=window, secret="s"))
+    client.post("/api/window/height", json={"height": 512}, headers={"x-dl": "s"})
+    client.post("/api/window/height", json={"height": "x"}, headers={"x-dl": "s"})
+    assert asked == [512]
