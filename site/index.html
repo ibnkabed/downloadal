@@ -91,6 +91,10 @@ footer p { margin: 6px 0; }
 @media (max-width: 860px) {
   .hero, .cols { grid-template-columns: 1fr; } .steps { grid-template-columns: 1fr 1fr; } .picker { grid-template-columns: repeat(3, 1fr); } .req { columns: 1; }
 }
+  .desk { display: flex; align-items: center; gap: 14px; margin: 16px 0 10px; padding: 14px 16px; border: 1px solid currentColor; border-radius: 14px; }
+  .desk img { width: 46px; height: 46px; border-radius: 11px; }
+  .desk div { flex: 1; } .desk p { margin: 2px 0 0; opacity: .75; } .desk a { font-weight: 700; }
+  @media (max-width: 640px) { .desk { flex-wrap: wrap; } .desk div { flex: 1 1 60%; } }
 </style>
 </head>
 <body>
@@ -187,6 +191,7 @@ var ANDROID = '<svg viewBox="0 5.4 24 13.6"><path d="M18.4395 5.5586c-.675 1.166
 var DL = '<svg viewBox="0 0 24 24"><path d="M11 3h2v9.2l3.3-3.3 1.4 1.4L12 16l-5.7-5.7 1.4-1.4 3.3 3.3zM4 18h16v2H4z"/></svg>';
 var picker = document.getElementById("picker"), panel = document.getElementById("panel"), body = document.getElementById("apps-body"), cur = null;
 var MAC = navigator.platform === "MacIntel" && !(navigator.maxTouchPoints > 1);   // a Mac, not an iPad
+var DESK = { gradal: "Make tests, print them and read the results on your computer.", revisal: "Take Qudurat, Tahsili and textbook tests in a small window on your computer." };
 function rel(a, f) { return "https://github.com/ibnkabed/" + a.repo + "/releases/latest/download/" + f; }
 A.forEach(function (a) {
   var b = document.createElement("button");
@@ -209,12 +214,21 @@ A.forEach(function (a) {
           '</div><p class="note" style="margin:0">Downloadal finds the IPA in your Downloads folder and offers to install it. Downloadal is also <a href="' + (MAC ? "https://github.com/ibnkabed/downloadal/releases/latest/download/Downloadal.exe" : "/download/Downloadal-Mac.dmg") + '">for ' + (MAC ? "Windows" : "Mac") + '</a>.</p></div>' +
       '</div>' +
       (a.pc ? '<p class="note">WiFi Talk also needs its small Windows companion on the PC: <a href="' + rel(a, a.pc) + '">Download WiFiTalk.exe</a>.</p>' : '') +
-      (a.k === "gradal" ? '<p class="note">Working on a computer? <a href="https://gradal.pages.dev" target="_blank" rel="noopener">Gradal Desktop for Windows and Mac</a> makes the tests there, with the light Gradal Scan on the phone.</p>' : '') +
+      (DESK[a.k] ? '<div class="desk"><img src="img/' + a.k + '.png" alt=""><div><b>' + a.n + ' Desktop for Windows and Mac</b><p>' + DESK[a.k] + '</p></div><a href="https://school-desktop.pages.dev" target="_blank" rel="noopener">See the computer version</a></div>' : '') +
       '<p class="note">Source code: <a href="https://github.com/ibnkabed/' + a.repo + '" target="_blank" rel="noopener">github.com/ibnkabed/' + a.repo + '</a></p>';
     panel.classList.add("open");
   };
   picker.appendChild(b);
 });
+// A link such as #revisal opens that app's panel.
+function fromHash() {
+  var i = A.findIndex(function (a) { return "#" + a.k === location.hash; });
+  if (i < 0) return;
+  if (cur !== A[i].k) picker.querySelectorAll(".pick")[i].click();
+  picker.scrollIntoView();
+}
+addEventListener("hashchange", fromHash);
+fromHash();
 </script>
 </body>
 </html>
