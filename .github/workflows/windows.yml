@@ -33,6 +33,12 @@ jobs:
         env:
           DOWNLOADAL_DATA: ${{ runner.temp }}/data
         run: python tools/flyout_check.py Downloadal "${{ runner.temp }}/window" -- python app/main.py
+      - name: The window fits every display scale
+        if: ${{ !cancelled() }}
+        shell: pwsh
+        env:
+          DOWNLOADAL_DATA: ${{ runner.temp }}/data
+        run: python tools/scale_check.py Downloadal 400x0 "${{ runner.temp }}/window" -- python app/main.py
       - name: The window took the height of its page
         if: always()
         shell: pwsh
