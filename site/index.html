@@ -95,6 +95,11 @@ footer p { margin: 6px 0; }
   .desk img { width: 46px; height: 46px; border-radius: 11px; }
   .desk div { flex: 1; } .desk p { margin: 2px 0 0; opacity: .75; } .desk a { font-weight: 700; }
   @media (max-width: 640px) { .desk { flex-wrap: wrap; } .desk div { flex: 1 1 60%; } }
+.help { display: inline-flex !important; align-items: center; gap: 7px; } .help svg { fill: none !important; flex: none; }
+@media (max-width: 480px) {   /* one line on a phone: support keeps its icon, the jump inside the page goes */
+  header.nav { gap: 8px; } header.nav .name { font-size: 17px; line-height: 1.2; } header.nav .btn { padding: 8px 10px; font-size: 14px; white-space: nowrap; }
+  header.nav .help span, header.nav .jump { display: none !important; }
+}
 </style>
 </head>
 <body>
@@ -102,7 +107,8 @@ footer p { margin: 6px 0; }
   <header class="nav">
     <img src="img/downloadal.png" alt="">
     <div class="name">Downloadal</div>
-    <a class="btn small ghost" href="#apps">Apps</a>
+    <a class="btn small ghost help" href="https://ibnkabed-support.pages.dev/?lang=en" target="_blank" rel="noopener" aria-label="Support"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2-3.2A8 8 0 1 1 21 12z"/><path d="M9 10h8M9 14h5"/></svg><span>Support</span></a>
+    <a class="btn small ghost jump" href="#apps">Apps</a>
     <a class="btn small" href="#get" style="background:#1E7BF5">Get Downloadal</a>
   </header>
 
@@ -175,7 +181,7 @@ footer p { margin: 6px 0; }
   <footer>
     <p>iPhone is a trademark of Apple Inc. Android is a trademark of Google LLC. HUAWEI AppGallery is a trademark of Huawei. Downloadal is not affiliated with or endorsed by Apple, Google or Huawei.</p>
     <p>Free software under the GNU GPL v3. <a href="https://github.com/ibnkabed/downloadal" style="color:inherit">Source code on GitHub</a>.</p>
-    <p>Copyright (c) 2026 IbnKabed</p>
+    <p><a href="https://ibnkabed-support.pages.dev/?lang=en" target="_blank" rel="noopener" style="color:inherit">Support</a> · Copyright (c) 2026 IbnKabed</p>
   </footer>
 </div>
 <script>
