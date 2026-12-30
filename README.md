@@ -34,6 +34,10 @@ Download `Downloadal-Mac.dmg` (from the badge above, [Releases](https://github.c
 
 This repository is the full source of `Downloadal.exe` and Downloadal for Mac: `app/` the program (Python: tray icon, window and a local server on 127.0.0.1), `core/` the signing engine `dlcore` (Rust, built on isideload), `mac/` the Mac window and build, `site/` the apps page. Build on Windows: `cargo build --release` in `core/`, then `python tools/build_downloadal.py` with the packages in `app/requirements.txt`. The Mac version is built, tested and packed into its DMG on a macOS runner by `.github/workflows/mac.yml` (`cargo build --release`, then `python mac/build.py`). Tests: `python -m pytest app/tests`.
 
+## Support
+
+A problem or a question? Write on the [support page](https://ibnkabed-support.pages.dev/?app=downloadal&lang=en), or choose Support in the app.
+
 ## License
 
 GPL-3.0-or-later (see `LICENSE`). Copyright (c) 2026 IbnKabed
