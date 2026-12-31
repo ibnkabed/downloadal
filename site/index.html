@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Downloadal — IbnKabed's free apps for iPhone and Android</title>
 <link rel="icon" href="img/downloadal.png">
-<meta name="description" content="Free apps by IbnKabed for iPhone and Android. Download the APK on Android; on iPhone, Downloadal for Windows or Mac installs the IPA with your free Apple Account and renews it every 5 days.">
+<meta name="description" content="Free apps by IbnKabed for iPhone and Android. Download the APK on Android; on iPhone, Downloadal for Windows or Mac installs the IPA with your free Apple Account and renews it every 5 days. تطبيقات مجانية لأجهزة iPhone وAndroid، بالعربية والإنجليزية.">
 <style>
 :root { --bg: #0b1220; --card: #121b2e; --line: #22304d; --text: #eef3fb; --muted: #9fb0cc; --accent: #1E7BF5; --ok: #34c759; }
 * { box-sizing: border-box; }
@@ -48,9 +48,9 @@ section { padding: 46px 0; border-top: 1px solid var(--line); }
 .badge .ic { flex: none; width: 38px; height: 38px; display: grid; place-items: center; }
 .badge .ic svg { width: 30px; height: 30px; fill: currentColor; }
 .badge .ic img, .badge .agi { width: 38px; height: 38px; border-radius: 10px; box-shadow: 0 0 0 2px rgba(255,255,255,.9); }
-.badge .tx { display: flex; flex-direction: column; line-height: 1.15; text-align: left; }
+.badge .tx { display: flex; flex-direction: column; line-height: 1.15; text-align: start; }
 .badge .tx small { font-size: 12.5px; font-weight: 500; opacity: .85; letter-spacing: .02em; }
-.badge .tx span { font-size: 19px; letter-spacing: -.01em; }
+.badge .tx > span { font-size: 19px; letter-spacing: -.01em; }
 .badge.android { background: #34A853; }
 .badge.agc { background: #ED3E45; }
 .badge.dla { background: #1E7BF5; }
@@ -81,7 +81,7 @@ section { padding: 46px 0; border-top: 1px solid var(--line); }
 .dl-step { display: flex; gap: 10px; align-items: flex-start; color: var(--muted); font-size: 15px; }
 .dl-step b { flex: none; display: inline-flex; width: 24px; height: 24px; border-radius: 50%; align-items: center; justify-content: center;
   background: var(--line); color: var(--text); font-size: 13px; margin-top: 2px; }
-.req { columns: 2; column-gap: 40px; color: var(--muted); padding-left: 20px; }
+.req { columns: 2; column-gap: 40px; color: var(--muted); padding-inline-start: 20px; }
 .req li { margin-bottom: 8px; break-inside: avoid; }
 details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; margin-bottom: 10px; }
 summary { cursor: pointer; font-weight: 650; }
@@ -98,31 +98,52 @@ footer p { margin: 6px 0; }
 .help { display: inline-flex !important; align-items: center; gap: 7px; } .help svg { fill: none !important; flex: none; }
 @media (max-width: 480px) {   /* one line on a phone: support keeps its icon, the jump inside the page goes */
   header.nav { gap: 8px; } header.nav .name { font-size: 17px; line-height: 1.2; } header.nav .btn { padding: 8px 10px; font-size: 14px; white-space: nowrap; }
-  header.nav .help span, header.nav .jump { display: none !important; }
+  header.nav .help span, header.nav .jump, header.nav .btn i { display: none !important; }
 }
+@font-face { font-family: Plex; src: url("/fonts/IBMPlexSansArabic-Regular.ttf"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Plex; src: url("/fonts/IBMPlexSansArabic-Bold.ttf"); font-weight: 700; font-display: swap; }
+html[lang=ar] .en, html[lang=en] .ar { display: none !important; }
+html[lang=ar] body { font-family: Plex, "Segoe UI", system-ui, sans-serif; line-height: 1.75; }
+html[lang=ar] * { letter-spacing: 0 !important; text-transform: none !important; }
+header.nav .btn i { font-style: normal; }
+@media (max-width: 365px) { header.nav { gap: 6px; } header.nav .btn { padding: 8px 7px; font-size: 13px; } header.nav .name { font-size: 15px; } }
+html[lang=ar] h1 { line-height: 1.35; } html[lang=ar] h2 { line-height: 1.45; }
+html[lang=ar] .badge .tx { line-height: 1.4; }
 </style>
+<script>
+(function () {
+  var asked = new URLSearchParams(location.search).get("lang"), saved = null, titles = { en: document.title, ar: "Downloadal — تطبيقات IbnKabed المجانية لأجهزة iPhone وAndroid" };
+  try { saved = localStorage.getItem("lang"); } catch (e) {}
+  window.setLang = function (l) {
+    document.documentElement.lang = l; document.documentElement.dir = l === "ar" ? "rtl" : "ltr"; document.title = titles[l];
+    try { localStorage.setItem("lang", l); } catch (e) {}
+  };
+  setLang((asked === "en" || asked === "ar") ? asked : saved || ((navigator.language || "en").toLowerCase().indexOf("ar") === 0 ? "ar" : "en"));
+})();
+</script>
 </head>
 <body>
 <div class="wrap">
   <header class="nav">
     <img src="img/downloadal.png" alt="">
     <div class="name">Downloadal</div>
-    <a class="btn small ghost help" href="https://ibnkabed-support.pages.dev/?lang=en" target="_blank" rel="noopener" aria-label="Support"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2-3.2A8 8 0 1 1 21 12z"/><path d="M9 10h8M9 14h5"/></svg><span>Support</span></a>
-    <a class="btn small ghost jump" href="#apps">Apps</a>
-    <a class="btn small" href="#get" style="background:#1E7BF5">Get Downloadal</a>
+    <a class="en btn small ghost help" href="https://ibnkabed-support.pages.dev/?lang=en" target="_blank" rel="noopener" aria-label="Support"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2-3.2A8 8 0 1 1 21 12z"/><path d="M9 10h8M9 14h5"/></svg><span>Support</span></a><a class="ar btn small ghost help" href="https://ibnkabed-support.pages.dev/?lang=ar" target="_blank" rel="noopener" aria-label="الدعم الفني"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2-3.2A8 8 0 1 1 21 12z"/><path d="M9 10h8M9 14h5"/></svg><span>الدعم الفني</span></a>
+    <a class="btn small ghost jump" href="#apps"><span class="en">Apps</span><span class="ar">التطبيقات</span></a>
+    <a class="btn small" href="#get" style="background:#1E7BF5"><span class="en">Get<i> Downloadal</i></span><span class="ar">تنزيل<i> Downloadal</i></span></a>
+    <button type="button" class="btn small ghost" onclick="setLang(document.documentElement.lang === 'ar' ? 'en' : 'ar')"><span class="ar" lang="en">English</span><span class="en" lang="ar">العربية</span></button>
   </header>
 
   <div class="hero">
     <div>
-      <span class="tag">Free · Open source · iPhone &amp; Android</span>
-      <h1>IbnKabed's apps, on your phone.</h1>
-      <p class="lead">Six free apps for iPhone and Android. On Android, download the app and install it. On iPhone, Downloadal for Windows or Mac signs the app with your free Apple Account, installs it, and renews it every 5 days by itself.</p>
+      <span class="tag"><span class="en">Free · Open source · iPhone &amp; Android</span><span class="ar">مجانية · مفتوحة المصدر · iPhone وAndroid</span></span>
+      <h1><span class="en">IbnKabed's apps, on your phone.</span><span class="ar">تطبيقات IbnKabed على جوالك</span></h1>
+      <p class="lead"><span class="en">Six free apps for iPhone and Android. On Android, download the app and install it. On iPhone, Downloadal for Windows or Mac signs the app with your free Apple Account, installs it, and renews it every 5 days by itself.</span><span class="ar">ستة تطبيقات مجانية لأجهزة iPhone وAndroid. على Android تنزّل التطبيق وتثبّته مباشرة. وعلى iPhone يوقّعه لك Downloadal من Windows أو Mac بحساب Apple المجاني، ويثبّته، ثم يجدّده كل 5 أيام من نفسه.</span></p>
       <div class="cta">
-        <a class="btn ghost" href="#apps">Choose an app</a>
-        <a class="badge dla inline" href="https://github.com/ibnkabed/downloadal/releases/latest/download/Downloadal.exe"><span class="ic"><img src="img/downloadal.png" alt=""></span><span class="tx"><small>The free iPhone installer, for Windows</small><span>Downloadal</span></span></a>
-        <a class="badge dla inline" href="/download/Downloadal-Mac.dmg"><span class="ic"><img src="img/downloadal.png" alt=""></span><span class="tx"><small>The free iPhone installer, for Mac</small><span>Downloadal</span></span></a>
+        <a class="btn ghost" href="#apps"><span class="en">Choose an app</span><span class="ar">اختر تطبيقًا</span></a>
+        <a class="badge dla inline" href="https://github.com/ibnkabed/downloadal/releases/latest/download/Downloadal.exe"><span class="ic"><img src="img/downloadal.png" alt=""></span><span class="tx"><small><span class="en">The free iPhone installer, for Windows</span><span class="ar">أداة التثبيت المجانية على iPhone، لنظام Windows</span></small><span>Downloadal</span></span></a>
+        <a class="badge dla inline" href="/download/Downloadal-Mac.dmg"><span class="ic"><img src="img/downloadal.png" alt=""></span><span class="tx"><small><span class="en">The free iPhone installer, for Mac</span><span class="ar">أداة التثبيت المجانية على iPhone، لنظام Mac</span></small><span>Downloadal</span></span></a>
       </div>
-      <p class="note">No account with us, no tracking, no cost. Each app is free software with its source on GitHub.</p>
+      <p class="note"><span class="en">No account with us, no tracking, no cost. Each app is free software with its source on GitHub.</span><span class="ar">بلا حساب لدينا ولا تتبّع ولا تكلفة. كل تطبيق منها برنامج حر، ومصدره منشور على GitHub.</span></p>
     </div>
     <div class="hero-icons">
       <img src="img/cinema.png" alt=""><img src="img/sihha.png" alt=""><img src="img/wifi.png" alt="">
@@ -131,73 +152,75 @@ footer p { margin: 6px 0; }
   </div>
 
   <section id="apps">
-    <h2>The apps</h2>
-    <p class="sub">Pick an app to see it and its downloads.</p>
+    <h2><span class="en">The apps</span><span class="ar">التطبيقات</span></h2>
+    <p class="sub"><span class="en">Pick an app to see it and its downloads.</span><span class="ar">اضغط تطبيقًا لترى وصفه وروابط تنزيله.</span></p>
     <div class="picker" id="picker"></div>
     <div class="panel" id="panel"><div><div class="card" id="apps-body"></div></div></div>
   </section>
 
   <section id="get">
-    <h2>Get Downloadal</h2>
-    <p class="sub">The same free installer for Windows and for Mac. Install it once; it renews your apps by itself.</p>
+    <h2><span class="en">Get Downloadal</span><span class="ar">تنزيل Downloadal</span></h2>
+    <p class="sub"><span class="en">The same free installer for Windows and for Mac. Install it once; it renews your apps by itself.</span><span class="ar">الأداة المجانية نفسها لنظامي Windows وMac. تثبّتها مرة واحدة، ثم تجدّد تطبيقاتك من نفسها.</span></p>
     <div class="cols">
-      <div class="card"><span class="os">Windows</span><a class="badge dla" href="https://github.com/ibnkabed/downloadal/releases/latest/download/Downloadal.exe"><span class="ic"><img src="img/downloadal.png" alt=""></span><span class="tx"><small>Windows 10 or 11 · 64-bit</small><span>Downloadal.exe</span></span></a>
-        <p class="note" style="margin:0">Add the free Apple Devices app from the Microsoft Store too. If SmartScreen warns, click “More info”, then “Run anyway”.</p></div>
-      <div class="card"><span class="os">Mac</span><a class="badge dla" href="/download/Downloadal-Mac.dmg"><span class="ic"><img src="img/downloadal.png" alt=""></span><span class="tx"><small>macOS 12 or later · Apple silicon (M1 or newer)</small><span>Downloadal-Mac.dmg</span></span></a>
-        <p class="note" style="margin:0">Open the DMG and drag Downloadal to Applications. Downloadal is free and not notarized by Apple, so the first time macOS refuses to open it: open System Settings › Privacy &amp; Security, scroll down and click “Open Anyway”. You do this once.</p></div>
+      <div class="card"><span class="os">Windows</span><a class="badge dla" href="https://github.com/ibnkabed/downloadal/releases/latest/download/Downloadal.exe"><span class="ic"><img src="img/downloadal.png" alt=""></span><span class="tx"><small><span class="en">Windows 10 or 11 · 64-bit</span><span class="ar">Windows 10 أو 11 · ‏64 بت</span></small><span>Downloadal.exe</span></span></a>
+        <p class="note" style="margin:0"><span class="en">Add the free Apple Devices app from the Microsoft Store too. If SmartScreen warns, click “More info”, then “Run anyway”.</span><span class="ar">ثبّت معه تطبيق Apple Devices المجاني من Microsoft Store. وإن ظهر تحذير SmartScreen فاضغط «مزيد من المعلومات» ثم «تشغيل على أي حال».</span></p></div>
+      <div class="card"><span class="os">Mac</span><a class="badge dla" href="/download/Downloadal-Mac.dmg"><span class="ic"><img src="img/downloadal.png" alt=""></span><span class="tx"><small><span class="en">macOS 12 or later · Apple silicon (M1 or newer)</span><span class="ar">macOS 12 أو أحدث · معالج Apple ‏(M1 أو أحدث)</span></small><span>Downloadal-Mac.dmg</span></span></a>
+        <p class="note" style="margin:0"><span class="en">Open the DMG and drag Downloadal to Applications. Downloadal is free and not notarized by Apple, so the first time macOS refuses to open it: open System Settings › Privacy &amp; Security, scroll down and click “Open Anyway”. You do this once.</span><span class="ar">افتح ملف DMG واسحب Downloadal إلى «التطبيقات». ولأنه مجاني وغير موثّق لدى Apple، يرفض macOS فتحه أول مرة: افتح «إعدادات النظام» ثم «الخصوصية والأمن»، وانزل إلى الأسفل واضغط «فتح على أي حال». تفعل ذلك مرة واحدة.</span></p></div>
     </div>
   </section>
 
   <section>
-    <h2>How Downloadal works on iPhone</h2>
-    <p class="sub">About two minutes the first time. Downloadal holds no apps itself: you choose which ones to add.</p>
+    <h2><span class="en">How Downloadal works on iPhone</span><span class="ar">كيف يعمل Downloadal مع iPhone</span></h2>
+    <p class="sub"><span class="en">About two minutes the first time. Downloadal holds no apps itself: you choose which ones to add.</span><span class="ar">نحو دقيقتين في المرة الأولى. لا يحمل Downloadal أي تطبيق في داخله، فأنت من يختار ما يضيفه.</span></p>
     <div class="steps">
-      <div class="card"><h3>Install Downloadal</h3><p>Download it for Windows (then add the free Apple Devices app from the Microsoft Store) or for Mac (nothing else needed).</p></div>
-      <div class="card"><h3>Download an app</h3><p>On an app's card here, press “Download for iPhone”. Downloadal sees the file in your Downloads folder by itself.</p></div>
-      <div class="card"><h3>Connect the iPhone</h3><p>Plug it in by cable, unlock it and tap Trust. Sign in once with your Apple Account (a free one is enough).</p></div>
-      <div class="card"><h3>Install</h3><p>Press Install. Downloadal renews the app every 5 days by itself, when your computer is on and finds your iPhone. You do not have to keep it open.</p></div>
+      <div class="card"><h3><span class="en">Install Downloadal</span><span class="ar">ثبّت Downloadal</span></h3><p><span class="en">Download it for Windows (then add the free Apple Devices app from the Microsoft Store) or for Mac (nothing else needed).</span><span class="ar">نزّله لنظام Windows، ثم أضف تطبيق Apple Devices المجاني من Microsoft Store. أو نزّله لنظام Mac، ولا يحتاج إلى شيء معه.</span></p></div>
+      <div class="card"><h3><span class="en">Download an app</span><span class="ar">نزّل تطبيقًا</span></h3><p><span class="en">On an app's card here, press “Download for iPhone”. Downloadal sees the file in your Downloads folder by itself.</span><span class="ar">اضغط زر «ملف IPA» في بطاقة التطبيق هنا، ويجد Downloadal الملف في مجلد التنزيلات من نفسه.</span></p></div>
+      <div class="card"><h3><span class="en">Connect the iPhone</span><span class="ar">صِل جهاز iPhone</span></h3><p><span class="en">Plug it in by cable, unlock it and tap Trust. Sign in once with your Apple Account (a free one is enough).</span><span class="ar">صِله بالكابل وافتح قفله واضغط «وثوق». ثم سجّل الدخول مرة واحدة بحساب Apple، ويكفي الحساب المجاني.</span></p></div>
+      <div class="card"><h3><span class="en">Install</span><span class="ar">ثبّت</span></h3><p><span class="en">Press Install. Downloadal renews the app every 5 days by itself, when your computer is on and finds your iPhone. You do not have to keep it open.</span><span class="ar">اضغط «ثبّت». بعدها يجدّد Downloadal التطبيق كل 5 أيام من نفسه، متى كان الكمبيوتر يعمل ووجد جهاز iPhone. ولا يلزم أن تبقيه مفتوحًا.</span></p></div>
     </div>
   </section>
 
   <section>
-    <h2>Requirements</h2>
+    <h2><span class="en">Requirements</span><span class="ar">المتطلبات</span></h2>
     <ul class="req">
-      <li>Android: any Android phone, HUAWEI or not; open the download on the phone itself</li>
-      <li>iPhone: a Windows 10 or 11 PC (64-bit) with the Apple Devices app (free, Microsoft Store), or a Mac with Apple silicon (M1 or newer) and macOS 12 or later</li>
-      <li>iPhone: an Apple Account; a free one is enough</li>
-      <li>iPhone: a cable for the first install</li>
+      <li><span class="en">Android: any Android phone, HUAWEI or not; open the download on the phone itself</span><span class="ar">Android: أي جوال Android، من HUAWEI أو غيرها، وتفتح التنزيل من الجوال نفسه</span></li>
+      <li><span class="en">iPhone: a Windows 10 or 11 PC (64-bit) with the Apple Devices app (free, Microsoft Store), or a Mac with Apple silicon (M1 or newer) and macOS 12 or later</span><span class="ar">iPhone: كمبيوتر بنظام Windows 10 أو 11 ‏(64 بت) وعليه تطبيق Apple Devices المجاني من Microsoft Store، أو جهاز Mac بمعالج Apple ‏(M1 أو أحدث) ونظام macOS 12 أو أحدث</span></li>
+      <li><span class="en">iPhone: an Apple Account; a free one is enough</span><span class="ar">iPhone: حساب Apple، ويكفي المجاني</span></li>
+      <li><span class="en">iPhone: a cable for the first install</span><span class="ar">iPhone: كابل للتثبيت الأول</span></li>
     </ul>
   </section>
 
   <section>
-    <h2>Questions</h2>
-    <details><summary>Why does iPhone need Downloadal and Android doesn't?</summary><p>Android installs an app file directly. An iPhone accepts an app from outside the App Store only when it is signed with an Apple Account, and a free account's signature lasts 7 days. Downloadal signs the app with your account and renews it before it ends.</p></details>
-    <details><summary>Android says the app is from an unknown source</summary><p>The first time, Android asks you to allow your browser to install apps. Allow it once, then install. Apps on HUAWEI AppGallery can also be installed from the store.</p></details>
-    <details><summary>Windows says “Windows protected your PC” when I run Downloadal</summary><p>Downloadal is new, so Windows SmartScreen does not know it yet. Click “More info”, then “Run anyway”.</p></details>
-    <details><summary>macOS says “Downloadal” can't be opened</summary><p>Downloadal for Mac is free and not notarized by Apple, so macOS stops it the first time. Open System Settings › Privacy &amp; Security, scroll down to the message about Downloadal and click “Open Anyway”, then confirm. macOS remembers it after that.</p></details>
-    <details><summary>Is my Apple Account password sent anywhere?</summary><p>Only to Apple, to sign the app. Downloadal keeps it on your computer, encrypted by Windows or in the macOS Keychain, if you ask it to remember you.</p></details>
+    <h2><span class="en">Questions</span><span class="ar">أسئلة</span></h2>
+    <details><summary><span class="en">Why does iPhone need Downloadal and Android doesn't?</span><span class="ar">لماذا يحتاج iPhone إلى Downloadal ولا يحتاجه Android؟</span></summary><p><span class="en">Android installs an app file directly. An iPhone accepts an app from outside the App Store only when it is signed with an Apple Account, and a free account's signature lasts 7 days. Downloadal signs the app with your account and renews it before it ends.</span><span class="ar">يثبّت Android ملف التطبيق مباشرة. أما iPhone فلا يقبل تطبيقًا من خارج App Store إلا موقّعًا بحساب Apple، وتوقيع الحساب المجاني يدوم 7 أيام. يوقّع Downloadal التطبيق بحسابك، ويجدّده قبل أن ينتهي.</span></p></details>
+    <details><summary><span class="en">Android says the app is from an unknown source</span><span class="ar">يقول Android إن التطبيق من مصدر غير معروف</span></summary><p><span class="en">The first time, Android asks you to allow your browser to install apps. Allow it once, then install. Apps on HUAWEI AppGallery can also be installed from the store.</span><span class="ar">يطلب Android في المرة الأولى أن تسمح للمتصفح بتثبيت التطبيقات. اسمح له مرة واحدة ثم ثبّت. والتطبيقات الموجودة على HUAWEI AppGallery تستطيع تثبيتها من المتجر أيضًا.</span></p></details>
+    <details><summary><span class="en">Windows says “Windows protected your PC” when I run Downloadal</span><span class="ar">تظهر رسالة حماية من Windows عند تشغيل Downloadal</span></summary><p><span class="en">Downloadal is new, so Windows SmartScreen does not know it yet. Click “More info”, then “Run anyway”.</span><span class="ar">Downloadal جديد، فلا يعرفه Windows SmartScreen بعد. اضغط «مزيد من المعلومات» ثم «تشغيل على أي حال».</span></p></details>
+    <details><summary><span class="en">macOS says “Downloadal” can't be opened</span><span class="ar">يقول macOS إنه يتعذّر فتح Downloadal</span></summary><p><span class="en">Downloadal for Mac is free and not notarized by Apple, so macOS stops it the first time. Open System Settings › Privacy &amp; Security, scroll down to the message about Downloadal and click “Open Anyway”, then confirm. macOS remembers it after that.</span><span class="ar">نسخة Mac مجانية وغير موثّقة لدى Apple، فيوقفها macOS أول مرة. افتح «إعدادات النظام» ثم «الخصوصية والأمن»، وانزل إلى الرسالة الخاصة بـ Downloadal واضغط «فتح على أي حال» ثم أكّد. بعدها يتذكّره macOS.</span></p></details>
+    <details><summary><span class="en">Is my Apple Account password sent anywhere?</span><span class="ar">هل تُرسل كلمة مرور حساب Apple إلى أي مكان؟</span></summary><p><span class="en">Only to Apple, to sign the app. Downloadal keeps it on your computer, encrypted by Windows or in the macOS Keychain, if you ask it to remember you.</span><span class="ar">إلى Apple وحدها، لتوقيع التطبيق. وإن طلبت حفظها بقيت في جهازك، مشفّرة من Windows أو داخل «سلسلة المفاتيح» في macOS.</span></p></details>
   </section>
 
   <footer>
-    <p>iPhone is a trademark of Apple Inc. Android is a trademark of Google LLC. HUAWEI AppGallery is a trademark of Huawei. Downloadal is not affiliated with or endorsed by Apple, Google or Huawei.</p>
-    <p>Free software under the GNU GPL v3. <a href="https://github.com/ibnkabed/downloadal" style="color:inherit">Source code on GitHub</a>.</p>
-    <p><a href="https://ibnkabed-support.pages.dev/?lang=en" target="_blank" rel="noopener" style="color:inherit">Support</a> · Copyright (c) 2026 IbnKabed</p>
+    <p><span class="en">iPhone is a trademark of Apple Inc. Android is a trademark of Google LLC. HUAWEI AppGallery is a trademark of Huawei. Downloadal is not affiliated with or endorsed by Apple, Google or Huawei.</span><span class="ar">iPhone علامة تجارية لشركة Apple، وAndroid لشركة Google، وHUAWEI AppGallery لشركة Huawei. ولا صلة لـ Downloadal بأي منها ولا تأييد منها.</span></p>
+    <p><span class="en">Free software under the GNU GPL v3.</span><span class="ar">برنامج حر برخصة GNU GPL v3.</span> <a href="https://github.com/ibnkabed/downloadal" style="color:inherit"><span class="en">Source code on GitHub</span><span class="ar">المصدر على GitHub</span></a></p>
+    <p><a class="en" href="https://ibnkabed-support.pages.dev/?lang=en" target="_blank" rel="noopener" style="color:inherit">Support</a><a class="ar" href="https://ibnkabed-support.pages.dev/?lang=ar" target="_blank" rel="noopener" style="color:inherit">الدعم الفني</a> · <bdi dir="ltr">Copyright (c) 2026 IbnKabed</bdi></p>
   </footer>
 </div>
 <script>
+function T(en, ar) { return '<span class="en">' + en + '</span><span class="ar">' + ar + "</span>"; }
 var A = [
-  { k: "cinema", n: "Cinema Taste", d: "Your film and series journal: rate what you watch, keep your lists, and see what fits your taste.", ipa: "CinemaTaste-unsigned.ipa", apk: "CinemaTaste.apk", repo: "cinema-taste-app" },
-  { k: "sihha", n: "Sihha", d: "Your lab results, medications and watch data in one private place, ready for your next doctor visit.", ipa: "Sihha-unsigned.ipa", apk: "Sihha.apk", repo: "sihha-app", ag: "C120017933" },
-  { k: "wifi", n: "WiFi Talk", d: "Your phone becomes your Windows computer's keyboard, trackpad, microphone and speaker, over your Wi-Fi.", ipa: "WiFiTalk-unsigned.ipa", apk: "WiFiTalk.apk", repo: "wifi-talk-app", pc: "WiFiTalk.exe" },
-  { k: "gradal", n: "Gradal", d: "For teachers: writes exam questions from your textbook with AI, puts the answer circles on the question paper itself, and marks it with the phone's camera. In Arabic.", ipa: "Gradal-unsigned.ipa", apk: "Gradal.apk", repo: "gradal-app", ag: "C120071553" },
-  { k: "revisal", n: "Revisal", d: "For students: practice questions from your textbook with AI, plus offline question banks for the Qudurat and Tahsili tests. In Arabic.", ipa: "Revisal-unsigned.ipa", apk: "Revisal.apk", repo: "revisal-app", ag: "C120071567" },
-  { k: "mizan", n: "Mizan", d: "A monthly budget on one page: salary, expenses, transfers, bills, savings and this year's tasks. It opens with ready rows, so you only type your numbers. In English and Arabic.", ipa: "Mizan-unsigned.ipa", apk: "Mizan.apk", repo: "mizan-app" }
+  { k: "cinema", n: "Cinema Taste", d: T("Your film and series journal: rate what you watch, keep your lists, and see what fits your taste.", "دفتر أفلامك ومسلسلاتك: قيّم ما تشاهده، واحفظ قوائمك، واعرف ما يناسب ذوقك."), ipa: "CinemaTaste-unsigned.ipa", apk: "CinemaTaste.apk", repo: "cinema-taste-app" },
+  { k: "sihha", n: "Sihha", d: T("Your lab results, medications and watch data in one private place, ready for your next doctor visit.", "تحاليلك وأدويتك وبيانات ساعتك في مكان خاص واحد، جاهزة لزيارتك القادمة للطبيب."), ipa: "Sihha-unsigned.ipa", apk: "Sihha.apk", repo: "sihha-app", ag: "C120017933" },
+  { k: "wifi", n: "WiFi Talk", d: T("Your phone becomes your Windows computer's keyboard, trackpad, microphone and speaker, over your Wi-Fi.", "يصير جوالك لوحة مفاتيح ولوحة لمس وميكروفونًا وسماعة لكمبيوتر Windows عبر شبكة Wi-Fi."), ipa: "WiFiTalk-unsigned.ipa", apk: "WiFiTalk.apk", repo: "wifi-talk-app", pc: "WiFiTalk.exe" },
+  { k: "gradal", n: "Gradal", d: T("For teachers: writes exam questions from your textbook with AI, puts the answer circles on the question paper itself, and marks it with the phone's camera. In Arabic.", "للمعلم: يكتب أسئلة الاختبار من كتابك بالذكاء الاصطناعي، ويضع دوائر الإجابة على ورقة الأسئلة نفسها، ويصحّحها بكاميرا الجوال. بالعربية."), ipa: "Gradal-unsigned.ipa", apk: "Gradal.apk", repo: "gradal-app", ag: "C120071553" },
+  { k: "revisal", n: "Revisal", d: T("For students: practice questions from your textbook with AI, plus offline question banks for the Qudurat and Tahsili tests. In Arabic.", "للطالب: أسئلة تدريب من كتابك بالذكاء الاصطناعي، وبنوك أسئلة للقدرات والتحصيلي تعمل بلا إنترنت. بالعربية."), ipa: "Revisal-unsigned.ipa", apk: "Revisal.apk", repo: "revisal-app", ag: "C120071567" },
+  { k: "mizan", n: "Mizan", d: T("A monthly budget on one page: salary, expenses, transfers, bills, savings and this year's tasks. It opens with ready rows, so you only type your numbers. In English and Arabic.", "ميزانية الشهر في صفحة واحدة: الراتب والمصروفات والتحويلات والفواتير والادخار ومهام السنة. تفتح بصفوف جاهزة، فتكتب أرقامك فقط. بالعربية والإنجليزية."), ipa: "Mizan-unsigned.ipa", apk: "Mizan.apk", repo: "mizan-app" }
 ];
 var ANDROID = '<svg viewBox="0 5.4 24 13.6"><path d="M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.0274 3.498-.0366-.0155-.0742-.0286-.1113-.043-1.8249-.6957-3.484-.8-4.42-.787-1.8551.0185-3.3544.4643-4.2597.8203-.084-.1494-1.7526-3.021-2.0215-3.4864a1.1451 1.1451 0 0 0-.1406-.1914c-.3312-.364-.9054-.4859-1.379-.203-.475.282-.7136.9361-.3886 1.5019 1.9466 3.3696-.0966-.2158 1.9473 3.3593.0172.031-.4946.2642-1.3926 1.0177C2.8987 12.176.452 14.772 0 18.9902h24c-.119-1.1108-.3686-2.099-.7461-3.0683-.7438-1.9118-1.8435-3.2928-2.7402-4.1836a12.1048 12.1048 0 0 0-2.1309-1.6875c.6594-1.122 1.312-2.2559 1.9649-3.3848.2077-.3615.1886-.7956-.0079-1.1191a1.1001 1.1001 0 0 0-.8515-.5332c-.5225-.0536-.9392.3128-1.0488.5449zm-.0391 8.461c.3944.5926.324 1.3306-.1563 1.6503-.4799.3197-1.188.0985-1.582-.4941-.3944-.5927-.324-1.3307.1563-1.6504.4727-.315 1.1812-.1086 1.582.4941zM7.207 13.5273c.4803.3197.5506 1.0577.1563 1.6504-.394.5926-1.1038.8138-1.584.4941-.48-.3197-.5503-1.0577-.1563-1.6504.4008-.6021 1.1087-.8106 1.584-.4941z"/></svg>', APPLE = '<svg viewBox="2.9 0 18.4 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>', AGI = '<svg class="agi" viewBox="0 0 36 36" aria-hidden="true"><defs><linearGradient id="agg" x1="18" y1="0" x2="18" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#FB6361"/><stop offset="1" stop-color="#ED3E45"/></linearGradient></defs><path fill="url(#agg)" d="M 10.101,0 C 2.7051128,0 0,2.704641 0,10.099029 V 25.900971 C 0,33.295359 2.7051128,36 10.101,36 H 25.894186 C 33.289863,36 36,33.295359 36,25.900971 V 10.099029 C 36,2.704641 33.294887,0 25.899,0 Z"/><path fill="#fff" d="m 15.703052,20.879251 h 1.445267 l -0.725093,-1.68629 z m -0.355892,0.8498 -0.428806,0.981162 h -0.976243 l 2.076035,-4.709924 h 0.843724 l 2.067644,4.709924 H 17.92723 l -0.423308,-0.981162 z m 15.709293,0.97769 H 32 V 18 h -0.943547 z m -3.755381,-2.021928 h 1.73924 v -0.858191 h -1.73924 v -0.96467 h 2.524806 v -0.85848 h -3.468064 v 4.706451 h 3.558917 v -0.85848 H 27.301072 Z M 23.552056,21.24093 22.482355,18 h -0.780647 l -1.069701,3.24093 -1.041055,-3.238326 h -1.017908 l 1.642888,4.710213 h 0.791353 l 1.071437,-3.093944 1.071437,3.093944 h 0.798297 l 1.638548,-4.710213 H 24.595426 Z M 12.501762,20.697833 c 0,0.76618 -0.380486,1.1756 -1.071437,1.1756 -0.694712,0 -1.077223,-0.421283 -1.077223,-1.208296 V 18.003183 H 9.3968234 v 2.69465 c 0,1.32548 0.7366666,2.085584 2.0204816,2.085584 1.296545,0 2.039867,-0.774571 2.039867,-2.124935 v -2.658193 h -0.95541 z M 7.1153548,18.000289 h 0.9556995 v 4.712817 H 7.1153548 V 20.799103 H 4.9562782 v 1.914003 H 4 v -4.712817 h 0.9562782 v 1.900983 h 2.1590766 z"/><path fill="#fff" d="M 18,12 C 14.691262,12 12,9.3084491 12,6 h 0.847512 c 0,2.8408565 2.311632,5.152199 5.152488,5.152199 2.840856,0 5.152488,-2.3113425 5.152488,-5.152199 H 24 c 0,3.3084491 -2.691551,6 -6,6"/></svg>';
 var DL = '<svg viewBox="0 0 24 24"><path d="M11 3h2v9.2l3.3-3.3 1.4 1.4L12 16l-5.7-5.7 1.4-1.4 3.3 3.3zM4 18h16v2H4z"/></svg>';
 var picker = document.getElementById("picker"), panel = document.getElementById("panel"), body = document.getElementById("apps-body"), cur = null;
 var MAC = navigator.platform === "MacIntel" && !(navigator.maxTouchPoints > 1);   // a Mac, not an iPad
-var DESK = { gradal: "Make tests, print them and read the results on your computer.", revisal: "Take Qudurat, Tahsili and textbook tests in a small window on your computer." };
+var DESK = { gradal: T("Make tests, print them and read the results on your computer.", "أعدّ الاختبارات واطبعها واقرأ نتائجها من الكمبيوتر."),
+  revisal: T("Take Qudurat, Tahsili and textbook tests in a small window on your computer.", "اختبر نفسك في القدرات والتحصيلي ومنهجك من نافذة صغيرة على الكمبيوتر.") };
 function rel(a, f) { return "https://github.com/ibnkabed/" + a.repo + "/releases/latest/download/" + f; }
 A.forEach(function (a) {
   var b = document.createElement("button");
@@ -211,17 +234,17 @@ A.forEach(function (a) {
       '<div class="head"><img src="img/' + a.k + '.png" alt=""><div><h3>' + a.n + '</h3><p>' + a.d + '</p></div></div>' +
       '<div class="cols">' +
         '<div class="card"><span class="os">Android</span><div class="badge-col">' +
-          '<a class="badge android" href="' + rel(a, a.apk) + '"><span class="ic">' + ANDROID + '</span><span class="tx"><small>Download for Android</small><span>APK file</span></span></a>' +
-          (a.ag ? '<a class="badge agc" href="https://appgallery.huawei.com/app/' + a.ag + '" target="_blank" rel="noopener"><span class="ic">' + AGI + '</span><span class="tx"><small>Get it on</small><span>AppGallery</span></span></a>' : '') +
-          '</div><p class="note" style="margin:0">Open this page on the phone and press download; allow the install the first time.</p></div>' +
+          '<a class="badge android" href="' + rel(a, a.apk) + '"><span class="ic">' + ANDROID + '</span><span class="tx"><small>' + T("Download for Android", "تنزيل لأجهزة Android") + '</small><span>' + T("APK file", "ملف APK") + '</span></span></a>' +
+          (a.ag ? '<a class="badge agc" href="https://appgallery.huawei.com/app/' + a.ag + '" target="_blank" rel="noopener"><span class="ic">' + AGI + '</span><span class="tx"><small>' + T("Get it on", "متوفر على") + '</small><span>AppGallery</span></span></a>' : '') +
+          '</div><p class="note" style="margin:0">' + T("Open this page on the phone and press download; allow the install the first time.", "افتح هذه الصفحة من الجوال واضغط التنزيل، واسمح بالتثبيت في المرة الأولى.") + '</p></div>' +
         '<div class="card"><span class="os">iPhone</span><div class="badge-col">' +
-          '<a class="badge dla" href="' + (MAC ? "/download/Downloadal-Mac.dmg" : "https://github.com/ibnkabed/downloadal/releases/latest/download/Downloadal.exe") + '"><span class=\"ic\"><img src=\"img/downloadal.png\" alt=\"\"></span><span class="tx"><small>Step 1 · install once on ' + (MAC ? "your Mac" : "Windows") + '</small><span>Downloadal</span></span></a>' +
-          '<a class="badge ipa" href="' + rel(a, a.ipa) + '"><span class="ic">' + APPLE + '</span><span class="tx"><small>Step 2 · ' + a.n + ' for iPhone</small><span>IPA file</span></span></a>' +
-          '</div><p class="note" style="margin:0">Downloadal finds the IPA in your Downloads folder and offers to install it. Downloadal is also <a href="' + (MAC ? "https://github.com/ibnkabed/downloadal/releases/latest/download/Downloadal.exe" : "/download/Downloadal-Mac.dmg") + '">for ' + (MAC ? "Windows" : "Mac") + '</a>.</p></div>' +
+          '<a class="badge dla" href="' + (MAC ? "/download/Downloadal-Mac.dmg" : "https://github.com/ibnkabed/downloadal/releases/latest/download/Downloadal.exe") + '"><span class=\"ic\"><img src=\"img/downloadal.png\" alt=\"\"></span><span class="tx"><small>' + T("Step 1 · install once on " + (MAC ? "your Mac" : "Windows"), "الخطوة 1 · ثبّته مرة واحدة على " + (MAC ? "Mac" : "Windows")) + '</small><span>Downloadal</span></span></a>' +
+          '<a class="badge ipa" href="' + rel(a, a.ipa) + '"><span class="ic">' + APPLE + '</span><span class="tx"><small>' + T("Step 2 · " + a.n + " for iPhone", "الخطوة 2 · " + a.n + " لجهاز iPhone") + '</small><span>' + T("IPA file", "ملف IPA") + '</span></span></a>' +
+          '</div><p class="note" style="margin:0">' + T("Downloadal finds the IPA in your Downloads folder and offers to install it. Downloadal is also", "يجد Downloadal ملف IPA في مجلد التنزيلات ويعرض تثبيته. ويتوفر Downloadal أيضًا") + ' <a href="' + (MAC ? "https://github.com/ibnkabed/downloadal/releases/latest/download/Downloadal.exe" : "/download/Downloadal-Mac.dmg") + '">' + T("for " + (MAC ? "Windows" : "Mac"), "لنظام " + (MAC ? "Windows" : "Mac")) + '</a>.</p></div>' +
       '</div>' +
-      (a.pc ? '<p class="note">WiFi Talk also needs its small Windows companion on the PC: <a href="' + rel(a, a.pc) + '">Download WiFiTalk.exe</a>.</p>' : '') +
-      (DESK[a.k] ? '<div class="desk"><img src="img/' + a.k + '.png" alt=""><div><b>' + a.n + ' Desktop for Windows and Mac</b><p>' + DESK[a.k] + '</p></div><a href="https://school-desktop.pages.dev" target="_blank" rel="noopener">See the computer version</a></div>' : '') +
-      '<p class="note">Source code: <a href="https://github.com/ibnkabed/' + a.repo + '" target="_blank" rel="noopener">github.com/ibnkabed/' + a.repo + '</a></p>';
+      (a.pc ? '<p class="note">' + T("WiFi Talk also needs its small Windows companion on the PC:", "يحتاج WiFi Talk أيضًا إلى برنامجه الصغير على كمبيوتر Windows:") + ' <a href="' + rel(a, a.pc) + '">' + T("Download WiFiTalk.exe", "تنزيل WiFiTalk.exe") + '</a>.</p>' : '') +
+      (DESK[a.k] ? '<div class="desk"><img src="img/' + a.k + '.png" alt=""><div><b>' + T(a.n + " Desktop for Windows and Mac", a.n + " Desktop لنظامي Windows وMac") + '</b><p>' + DESK[a.k] + '</p></div><a href="https://school-desktop.pages.dev" target="_blank" rel="noopener">' + T("See the computer version", "شاهد نسخة الكمبيوتر") + '</a></div>' : '') +
+      '<p class="note">' + T("Source code:", "المصدر:") + ' <a href="https://github.com/ibnkabed/' + a.repo + '" target="_blank" rel="noopener">github.com/ibnkabed/' + a.repo + '</a></p>';
     panel.classList.add("open");
   };
   picker.appendChild(b);
