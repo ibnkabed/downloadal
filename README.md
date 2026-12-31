@@ -4,7 +4,7 @@
 
 <p align="center"><b>Install iPhone apps from your Windows PC or your Mac, free, with your own Apple Account.</b></p>
 
-<p align="center"><img src=".github/readme/window.png" width="380" alt="The Downloadal window: the iPhone, the Apple Account and the installed apps with their renewal"></p>
+<p align="center"><img src=".github/readme/demo.gif" width="760" alt="Downloadal at work: it picks up an app's IPA, installs it in one press, renews it by itself and updates it"></p>
 
 <p align="center">
   <a href="https://github.com/ibnkabed/downloadal/releases/latest/download/Downloadal.exe"><img src="https://img.shields.io/badge/Download-Downloadal.exe-1E7BF5?style=for-the-badge&logo=windows&logoColor=white" alt="Download Downloadal.exe"></a>
@@ -40,4 +40,4 @@ A problem or a question? Write on the [support page](https://ibnkabed-support.pa
 
 ## License
 
-GPL-3.0-or-later (see `LICENSE`). Copyright (c) 2026 IbnKabed
+GPL-3.0-or-later (see `LICENSE` and `NOTICE`). Copyright (c) 2026 IbnKabed
