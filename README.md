@@ -7,9 +7,9 @@
 <p align="center"><img src=".github/readme/demo.gif" width="760" alt="Downloadal at work: it picks up an app's IPA, installs it in one press, renews it by itself and updates it"></p>
 
 <p align="center">
-  <a href="https://github.com/ibnkabed/downloadal/releases/latest/download/Downloadal.exe"><img src="https://img.shields.io/badge/Download-Downloadal.exe-1E7BF5?style=for-the-badge&logo=windows&logoColor=white" alt="Download Downloadal.exe"></a>
+  <a href="https://github.com/ibnkabed/downloadal-desktop/releases/latest/download/Downloadal.exe"><img src="https://img.shields.io/badge/Download-Downloadal.exe-1E7BF5?style=for-the-badge&logo=windows&logoColor=white" alt="Download Downloadal.exe"></a>
   &nbsp;
-  <a href="https://github.com/ibnkabed/downloadal/releases/latest/download/Downloadal-Mac.dmg"><img src="https://img.shields.io/badge/Download-Downloadal%20for%20Mac-1E7BF5?style=for-the-badge&logo=apple&logoColor=white" alt="Download Downloadal for Mac"></a>
+  <a href="https://github.com/ibnkabed/downloadal-desktop/releases/latest/download/Downloadal-Mac.dmg"><img src="https://img.shields.io/badge/Download-Downloadal%20for%20Mac-1E7BF5?style=for-the-badge&logo=apple&logoColor=white" alt="Download Downloadal for Mac"></a>
   &nbsp;
   <a href="https://downloadal.pages.dev"><img src="https://img.shields.io/badge/The%20apps-downloadal.pages.dev-0b1220?style=for-the-badge" alt="The apps"></a>
 </p>
@@ -26,7 +26,7 @@
 
 ## Downloadal for Mac
 
-Download `Downloadal-Mac.dmg` (from the badge above, [Releases](https://github.com/ibnkabed/downloadal/releases/latest) or [downloadal.pages.dev](https://downloadal.pages.dev/#get)), open it and drag Downloadal to Applications. It is the same program as on Windows, in a normal Mac window: a daily background run renews your apps, so you can close it. With «Open at login and keep running» it starts minimized when you log in, and closing the window only minimizes it; Quit (⌘Q) stops it. The password, if you ask it to remember you, goes to the macOS Keychain.
+Download `Downloadal-Mac.dmg` (from the badge above, [Releases](https://github.com/ibnkabed/downloadal-desktop/releases/latest) or [downloadal.pages.dev](https://downloadal.pages.dev/#get)), open it and drag Downloadal to Applications. It is the same program as on Windows, in a normal Mac window: a daily background run renews your apps, so you can close it. With «Open at login and keep running» it starts minimized when you log in, and closing the window only minimizes it; Quit (⌘Q) stops it. The password, if you ask it to remember you, goes to the macOS Keychain.
 
 **Open Anyway, once:** Downloadal for Mac is free and not notarized by Apple (it is signed ad hoc), so the first time macOS says it can't be opened. Open **System Settings › Privacy & Security**, scroll down to the message about Downloadal, click **Open Anyway** and confirm. macOS remembers it after that.
 
